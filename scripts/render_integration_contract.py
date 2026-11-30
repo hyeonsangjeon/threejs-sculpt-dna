@@ -49,7 +49,11 @@ def display_path(path: Path) -> str:
 
 def resolve_cli_path(path: Path, label: str) -> Path:
     try:
-        return path.expanduser().resolve()
+        expanded = path.expanduser()
+        try:
+            return expanded.resolve(strict=True)
+        except FileNotFoundError:
+            return expanded.resolve(strict=False)
     except (OSError, RuntimeError, ValueError) as exc:
         raise ContractInputError(f"{label} path cannot be resolved: {path}: {exc}") from exc
 

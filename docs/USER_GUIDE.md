@@ -1,9 +1,38 @@
-# threejs-sculpt-dna — A GitHub Copilot Plugin: User Guide
+# threejs-sculpt-dna — Cross-Agent Procedural Three.js & R3F User Guide
+
+One portable `SKILL.md` + zero-dependency Visual Regression MCP bundle for **Claude Code**, **OpenAI Codex**, and **GitHub Copilot CLI**, with optional local **Ollama** and **Apple Silicon MLX** VLM presets.
 
 ## 1. Install from the canonical repository
 
-Choose one installation source. Current Copilot CLI releases install a plugin
-directly from a GitHub repository:
+Use the canonical repository [`hyeonsangjeon/threejs-sculpt-dna`](https://github.com/hyeonsangjeon/threejs-sculpt-dna) and choose one installation source per coding agent.
+
+### Claude Code (`.claude-plugin/`)
+
+Install from the bundled Claude Code marketplace manifest (`.claude-plugin/marketplace.json` + `.claude-plugin/plugin.json`), which automatically registers both `SKILL.md` skills and the `${CLAUDE_PLUGIN_ROOT}` Visual Regression MCP server:
+
+```bash
+claude plugin marketplace add hyeonsangjeon/threejs-sculpt-dna
+claude plugin install threejs-sculpt-dna@threejs-sculpt-dna
+```
+
+Or run directly from a local checkout without marketplace registration:
+
+```bash
+claude --plugin-dir .
+```
+
+### OpenAI Codex (`.codex-plugin/`)
+
+Load the bundled `.codex-plugin/plugin.json` manifest (which exposes `./skills/` and references `./.mcp.json`), or register the MCP server directly from a local clone:
+
+```bash
+codex mcp add threejs-sculpt-dna-visual-regression -- \
+  node ./adapters/mcp-visual-regression/bin/server.mjs
+```
+
+### GitHub Copilot CLI (`plugin.json` + `.github/plugin/`)
+
+Current Copilot CLI releases install directly from the canonical GitHub repository and auto-load both `SKILL.md` skills and `./.mcp.json`:
 
 ```bash
 copilot plugin install hyeonsangjeon/threejs-sculpt-dna
@@ -28,7 +57,7 @@ copilot plugin install threejs-sculpt-dna@threejs-copilot-plugins
 Do not keep direct, marketplace, and local copies active together. They can
 shadow one another and make updates appear stale.
 
-Start a new Copilot session and check the available skills:
+Start a new session and verify both skills are loaded (`/skills list` in Copilot CLI or your agent's skill list):
 
 ```text
 /skills list
@@ -44,6 +73,8 @@ file `.github/plugin/marketplace.json` registers this repository as the
 `threejs-copilot-plugins` marketplace without making that two-step path a
 requirement for direct installation.
 
+### Verify a local clone offline
+
 If you cloned the repository, run the complete offline release proof:
 
 ```bash
@@ -55,11 +86,62 @@ first-clone health, Python compilation/contracts, and release evidence all
 pass. The runner never accesses the network and writes nothing unless
 `--output` explicitly names a proof JSON file. Run
 `python3 scripts/doctor.py` separately when diagnosing optional runtime gaps or
-duplicate Copilot installations.
+duplicate plugin installations.
+
+### 3-Line MCP Visual Regression Server Setup
+
+`@threejs-sculpt-dna/mcp-visual-regression` (`./adapters/mcp-visual-regression/bin/server.mjs`) is a zero-dependency Node.js 22+ stdio MCP server. It drives Chrome DevTools Protocol directly over built-in `WebSocket` — no Puppeteer or Playwright download required.
+
+**Claude Code:**
+
+```bash
+claude mcp add threejs-sculpt-dna-visual-regression \
+  -- node /path/to/threejs-sculpt-dna/adapters/mcp-visual-regression/bin/server.mjs
+# Verify: /mcp
+```
+
+**OpenAI Codex (`~/.codex/config.toml`):**
+
+```toml
+[mcp_servers.threejs_sculpt_dna]
+command = "node"
+args = ["/path/to/threejs-sculpt-dna/adapters/mcp-visual-regression/bin/server.mjs"]
+```
+
+**GitHub Copilot CLI (`~/.copilot/mcp-config.json`):**
+
+```json
+{
+  "mcpServers": {
+    "threejs-sculpt-dna": { "command": "node", "args": ["/path/to/threejs-sculpt-dna/adapters/mcp-visual-regression/bin/server.mjs"] }
+  }
+}
+```
+
+Available MCP tools: `sculpt_probe_reference`, `sculpt_render_preview`, `sculpt_compare_visual`, `sculpt_check_regression_matrix`, `sculpt_run_proof`, and `sculpt_vlm_preset`. Optional environment overrides: `CHROME_BIN`, `SCULPT_DNA_REPO_ROOT`, and `SCULPT_DNA_PYTHON_BIN`. See [`adapters/mcp-visual-regression/README.md`](../adapters/mcp-visual-regression/README.md).
+
+### Local Ollama & Apple Silicon MLX VLM Presets
+
+Run independent visual reviews completely offline with **zero cloud APIs**, **zero API keys**, and **zero reference-image egress**. All Python scripts remain strictly network-disabled (`script-policy.json`), and the MCP VLM client rejects every non-loopback host (`127.0.0.1`, `localhost`, `[::1]` only; `redirect: "error"`).
+
+Seven curated presets are declared in `presets/vlm/local-vlm-presets.json`:
+
+- **Ollama (cross-platform, `http://127.0.0.1:11434/api/chat`):** `ollama-qwen2.5vl-7b`, `ollama-qwen2.5vl-32b`, `ollama-llama3.2-vision-11b`, `ollama-gemma3-12b`
+- **Apple Silicon MLX (`mlx-vlm` 4-bit, `http://127.0.0.1:8080/v1/chat/completions`):** `mlx-qwen2.5vl-7b-4bit`, `mlx-qwen2.5vl-32b-4bit`, `mlx-gemma3-12b-4bit`
+
+Inspect presets, build a deterministic request payload, and strictly parse/bind the returned JSON verdict offline:
+
+```bash
+python3 scripts/local_vlm_preset.py list
+python3 scripts/local_vlm_preset.py show ollama-qwen2.5vl-7b
+python3 scripts/local_vlm_preset.py validate
+```
+
+Start your chosen local model server (`ollama pull qwen2.5vl:7b && ollama serve` or `pip install mlx-vlm && python3 -m mlx_vlm.server --host 127.0.0.1 --port 8080`), then pair `sculpt_compare_visual` (`runLocalVlm: true`) or `scripts/local_vlm_preset.py build-request` / `parse-verdict` with a fresh `reviewer.contextId` and unmodified `comparisonSha256`. See [`skills/object-to-threejs-procedural/references/local-vlm-presets.md`](../skills/object-to-threejs-procedural/references/local-vlm-presets.md).
 
 ### Optional React Three Fiber runtime
 
-The plugin's generated plain Three.js factory remains the runtime source of
+The generated plain Three.js factory remains the runtime source of
 truth. React projects can mount that factory with the optional adapter:
 
 ```tsx
@@ -81,12 +163,12 @@ and `examples/react-three-fiber` for a complete Vite integration.
 
 ## 2. Attach a reference image
 
-In GitHub Copilot:
+In Claude Code, OpenAI Codex, or GitHub Copilot CLI:
 
 1. Open the project where the Three.js output should be created.
-2. Attach or drag an object reference image into the prompt.
+2. Attach or reference an object image in your prompt.
 3. Describe the intended use: browser prop, hero render, game object, articulated asset, or destructible object.
-4. Ask Copilot to use the installed skills.
+4. Ask your agent to use the installed `object-to-threejs-procedural` and `sculpt-dna-variants` skills (and optional `threejs-sculpt-dna-visual-regression` MCP tools).
 
 ![GitHub Copilot prompt with a Repolis Tree reference](../assets/github-copilot-image-prompt-example.png)
 
@@ -95,7 +177,7 @@ In GitHub Copilot:
 ### Build one procedural object
 
 ```text
-Use Three.js Sculpt DNA for GitHub Copilot.
+Use Three.js Sculpt DNA (object-to-threejs-procedural).
 
 Reconstruct the object in this attached image as a browser-real-time,
 action-ready procedural Three.js model.
@@ -156,7 +238,7 @@ black/clipped frames, town exposure, calls/triangles/frame time/FPS, and
 console/network errors. Do not treat diagnostic metrics as AI visual approval.
 ```
 
-## 4. What Copilot should do
+## 4. What the agent should do
 
 The installed workflow should:
 
@@ -263,6 +345,15 @@ See the
 
 ## 6. Update or uninstall
 
+**Claude Code:**
+
+```bash
+claude plugin update threejs-sculpt-dna@threejs-sculpt-dna
+claude plugin uninstall threejs-sculpt-dna@threejs-sculpt-dna
+```
+
+**GitHub Copilot CLI:**
+
 Update:
 
 ```bash
@@ -294,10 +385,19 @@ copilot plugin list
 python3 scripts/doctor.py
 ```
 
-Keep exactly one `threejs-sculpt-dna` installation, preferably the direct
-`hyeonsangjeon/threejs-sculpt-dna` source, remove the other copy, and start a
-new Copilot session. Do not use `--force` until you have identified which
-marketplace owns any catalog-installed copy you intend to remove.
+Keep exactly one `threejs-sculpt-dna` installation per agent (for Copilot CLI,
+preferably the direct `hyeonsangjeon/threejs-sculpt-dna` source), remove the
+other copy, and start a new session. Do not use `--force` until you have
+identified which marketplace owns any catalog-installed copy you intend to
+remove.
+
+### Local VLM or MCP server rejects an endpoint
+
+The zero-dependency MCP server (`adapters/mcp-visual-regression`) requires
+Node.js 22+ and restricts `runLocalVlm` requests strictly to loopback HTTP URLs
+(`127.0.0.1`, `localhost`, or `[::1]`) with redirects disabled. Start Ollama
+(`ollama serve` on port `11434`) or `mlx-vlm` (`python3 -m mlx_vlm.server --host 127.0.0.1 --port 8080`)
+locally and validate presets offline with `python3 scripts/local_vlm_preset.py validate`.
 
 ### Marketplace is already registered from another source
 

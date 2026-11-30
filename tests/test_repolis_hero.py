@@ -161,7 +161,9 @@ class RepolisHeroTests(unittest.TestCase):
     def test_readme_distinguishes_reference_variants_and_flagship(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertTrue(
-            readme.startswith("# threejs-sculpt-dna — A GitHub Copilot Plugin")
+            readme.startswith(
+                "# threejs-sculpt-dna — Cross-Agent Procedural Three.js & R3F Skill + MCP"
+            )
         )
         flagship = readme.index("## 03 · Flagship: Repolis Living Archive")
         reference = readme.index("01 · Reference")

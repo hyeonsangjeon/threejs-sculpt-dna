@@ -1,7 +1,7 @@
 {
   "name": "threejs-sculpt-dna",
-  "version": "0.6.0",
-  "description": "Build verifiable procedural Three.js reconstructions, deterministic asset families, and lifecycle-safe React Three Fiber runtimes.",
+  "version": "0.7.0",
+  "description": "Cross-agent SKILL.md & MCP workflow for editable procedural Three.js & React Three Fiber reconstructions, deterministic Sculpt DNA asset families, headless visual regression, and local Ollama/MLX VLM review.",
   "author": {
     "name": "hyeonsangjeon"
   },
@@ -9,6 +9,13 @@
   "keywords": [
     "threejs",
     "codex",
+    "claude-code",
+    "claude-plugin",
+    "github-copilot",
+    "copilot-cli",
+    "mcp",
+    "mcp-server",
+    "skill-md",
     "procedural-3d",
     "procedural-modeling",
     "react-three-fiber",
@@ -18,14 +25,17 @@
     "image-analysis",
     "object-reconstruction",
     "asset-variants",
+    "ollama",
+    "mlx",
     "webgl",
     "webgpu"
   ],
   "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Three.js Sculpt DNA",
-    "shortDescription": "Build, validate, and vary procedural Three.js models from references.",
-    "longDescription": "A Codex workflow for converting references into modular sculpt specs, procedural geometry, evidence-bound reviews, action-ready runtime hierarchies, and deterministic Sculpt DNA asset families.",
+    "shortDescription": "Build, validate, visually regress, and vary procedural Three.js models.",
+    "longDescription": "A cross-agent workflow for Codex, Claude Code, and GitHub Copilot CLI that converts references into modular sculpt specs, procedural geometry, headless MCP visual regression checks, local Ollama/MLX VLM reviews, action-ready React Three Fiber hierarchies, and deterministic Sculpt DNA asset families.",
     "developerName": "hyeonsangjeon",
     "category": "Developer Tools",
     "capabilities": [
@@ -36,6 +46,8 @@
       "Modular Sculpt Specs",
       "Action-Ready Models",
       "React Three Fiber Runtime",
+      "Headless Visual Regression MCP",
+      "Local VLM Presets (Ollama/MLX)",
       "Quality Gates",
       "Validation"
     ],

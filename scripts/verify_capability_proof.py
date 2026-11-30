@@ -16,7 +16,7 @@ from audit_script_policy import audit_policy
 
 ROOT = Path(__file__).resolve().parents[1]
 PROOF_PATH = ROOT / "capability-proof.json"
-EXPECTED_RELEASE = "0.6.0"
+EXPECTED_RELEASE = "0.7.0"
 EXPECTED_REPOSITORY = "https://github.com/hyeonsangjeon/threejs-sculpt-dna"
 EXPECTED_UPSTREAM = (
     "https://github.com/vinhhien112/Three.js-Object-Sculptor-Codex-Plugin"
@@ -24,9 +24,12 @@ EXPECTED_UPSTREAM = (
 EXPECTED_UPSTREAM_COMMIT = "543da1fc0e45a703b0ac037fb040ce082c79a1c2"
 EXPECTED_CLAIM_IDS = {
     "action-ready-host-integration",
+    "cross-agent-plugin-packaging",
     "deterministic-asset-families",
     "evidence-and-review-integrity",
     "first-clone-trust",
+    "headless-visual-regression-mcp",
+    "local-vlm-review-presets",
     "modular-v4-modeling-kernel",
     "procedural-geometry-breadth",
     "production-flagships",
@@ -64,7 +67,7 @@ EXPECTED_CAPTURE_DIRECTORIES = {
     "examples/brick-offroad-hero",
     "examples/seoul-palace-hero",
 }
-MINIMUM_TESTS = 295
+MINIMUM_TESTS = 305
 
 
 class StrictJsonError(ValueError):
@@ -147,37 +150,108 @@ def _verify_release_metadata(root: Path, proof: dict[str, Any], errors: list[str
 
     try:
         plugin = load_json_strict(root / "plugin.json")
+        claude_plugin = load_json_strict(root / ".claude-plugin" / "plugin.json")
+        claude_marketplace = load_json_strict(
+            root / ".claude-plugin" / "marketplace.json"
+        )
         codex_plugin = load_json_strict(root / ".codex-plugin" / "plugin.json")
         marketplace = load_json_strict(
             root / ".github" / "plugin" / "marketplace.json"
         )
+        mcp_config = load_json_strict(root / ".mcp.json")
     except (OSError, json.JSONDecodeError, StrictJsonError) as exc:
         errors.append(f"cannot read release metadata: {exc}")
         return
 
     for label, document in (
         ("plugin.json", plugin),
+        (".claude-plugin/plugin.json", claude_plugin),
         (".codex-plugin/plugin.json", codex_plugin),
     ):
+        if not isinstance(document, dict):
+            errors.append(f"{label} must be a JSON object")
+            continue
         if document.get("name") != "threejs-sculpt-dna":
             errors.append(f"{label} has an unexpected plugin name")
         if document.get("version") != EXPECTED_RELEASE:
             errors.append(f"{label} version does not match the proof release")
 
-    entries = marketplace.get("plugins")
-    if not isinstance(entries, list) or len(entries) != 1:
-        errors.append("marketplace must contain exactly one plugin entry")
-    else:
-        entry = entries[0]
-        if (
-            not isinstance(entry, dict)
-            or entry.get("name") != "threejs-sculpt-dna"
-            or entry.get("version") != EXPECTED_RELEASE
-            or entry.get("source") != "."
-        ):
-            errors.append("marketplace plugin entry does not match the proof release")
+    for label, document in (
+        (".github/plugin/marketplace.json", marketplace),
+        (".claude-plugin/marketplace.json", claude_marketplace),
+    ):
+        if not isinstance(document, dict):
+            errors.append(f"{label} must be a JSON object")
+            continue
+        entries = document.get("plugins")
+        if not isinstance(entries, list) or len(entries) != 1:
+            errors.append(f"{label} must contain exactly one plugin entry")
+        else:
+            entry = entries[0]
+            if (
+                not isinstance(entry, dict)
+                or entry.get("name") != "threejs-sculpt-dna"
+                or entry.get("version") != EXPECTED_RELEASE
+                or entry.get("source") != "."
+            ):
+                errors.append(
+                    f"{label} plugin entry does not match the proof release"
+                )
 
-    skills = plugin.get("skills")
+    if not isinstance(mcp_config, dict):
+        errors.append(".mcp.json must be a JSON object")
+    else:
+        servers = mcp_config.get("mcpServers")
+        server = (
+            servers.get("threejs-sculpt-dna-visual-regression")
+            if isinstance(servers, dict)
+            else None
+        )
+        if not isinstance(server, dict):
+            errors.append(
+                ".mcp.json must define mcpServers['threejs-sculpt-dna-visual-regression']"
+            )
+        else:
+            if server.get("command") != "node":
+                errors.append(
+                    ".mcp.json threejs-sculpt-dna-visual-regression must use 'node' command"
+                )
+            args = server.get("args")
+            if (
+                not isinstance(args, list)
+                or not args
+                or not isinstance(args[0], str)
+            ):
+                errors.append(
+                    ".mcp.json threejs-sculpt-dna-visual-regression must specify script args"
+                )
+            else:
+                server_path = _repo_path(
+                    root,
+                    args[0],
+                    label=".mcp.json server script",
+                    errors=errors,
+                )
+                expected_server = (
+                    root
+                    / "adapters"
+                    / "mcp-visual-regression"
+                    / "bin"
+                    / "server.mjs"
+                ).resolve()
+                if server_path is not None:
+                    if server_path != expected_server:
+                        errors.append(
+                            ".mcp.json threejs-sculpt-dna-visual-regression must point to "
+                            "adapters/mcp-visual-regression/bin/server.mjs"
+                        )
+                    elif not server_path.is_file():
+                        errors.append(
+                            ".mcp.json server script is missing: "
+                            "adapters/mcp-visual-regression/bin/server.mjs"
+                        )
+
+    skills = plugin.get("skills") if isinstance(plugin, dict) else None
     if not isinstance(skills, list) or set(skills) != EXPECTED_SKILLS:
         errors.append("plugin.json must expose exactly the two public Sculpt DNA skills")
     for skill in EXPECTED_SKILLS:

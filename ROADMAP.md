@@ -4,9 +4,21 @@
 
 The roadmap prioritizes reproducibility, visual evidence, action-ready hierarchy, and honest limits over one-shot output volume.
 
-## Current: 0.6.x
+## Current: 0.7.x
 
-- GitHub Copilot plugin and repository marketplace
+- Cross-agent `SKILL.md` + `.mcp.json` packaging for Claude Code
+  (`.claude-plugin/`), OpenAI Codex (`.codex-plugin/`), and GitHub Copilot CLI
+  (`plugin.json` + `.github/plugin/marketplace.json`)
+- Zero-dependency headless visual regression MCP server
+  (`@threejs-sculpt-dna/mcp-visual-regression`, Node.js 22+, 6 tools, direct
+  CDP capture, loopback static server)
+- Local Ollama & Apple Silicon MLX VLM review presets
+  (`presets/vlm/local-vlm-presets.json`, strictly offline
+  `scripts/local_vlm_preset.py`, loopback-only VLM client boundary, zero cloud
+  APIs)
+- Reproducible 20-second split-screen workflow demo builder
+  (`tools/build-demo-video.mjs`) and 4-panel workflow storyboard poster
+  (`assets/sculpt-dna-workflow-preview.png`)
 - reference suitability and complexity assessment
 - versioned `ObjectSculptSpec`
 - v4 root manifests, independently authored modules, adaptive v3.1 passes,
@@ -23,11 +35,11 @@ The roadmap prioritizes reproducibility, visual evidence, action-ready hierarchy
 - Coverage Curator
 - deterministic base/variant visual regression matrix with SHA-bound latest-review, layer, and semantic checks
 - read-only first-clone doctor and machine-audited executable trust policy
-- PR quality CI for all plugin, skill, script, documentation, and browser-example surfaces
-- machine-readable capability proof, exact upstream lineage, and a fair
+- PR quality CI for all plugin, MCP, preset, skill, script, documentation, and browser-example surfaces
+- machine-readable capability proof (14 claims), exact upstream lineage, and a fair
   same-input blinded comparison protocol
 - one-command offline proof runner and a source-linked public Proof Lab
-- one-command direct Copilot install from the canonical GitHub repository
+- one-command installs from the canonical GitHub repository for Claude Code, Codex, and Copilot CLI
 - optional React Three Fiber adapter with deterministic prop rebuilds,
   `useFrame` delegation, action-ready runtime access, and exact-once cleanup
 - live R3F integration reusing the plain Brick production factory
@@ -35,7 +47,7 @@ The roadmap prioritizes reproducibility, visual evidence, action-ready hierarchy
 - additive Render Integration Contract v1 for deterministic standalone/host renderer, target, layer/light, fixed-view, semantic, exposure, performance, and error checks
 - Repolis Living Archive flagship and reproducible capture pipeline
 
-## 0.6.x — Next reproducible quality
+## 0.7.x — Next reproducible quality
 
 ### Published same-input benchmark
 
@@ -52,7 +64,7 @@ The roadmap prioritizes reproducibility, visual evidence, action-ready hierarchy
 - detect visually redundant controls
 - support user-prioritized semantic dimensions
 
-## 0.7 — Multi-reference and additional runtime adapters
+## 0.8 — Multi-reference and additional runtime adapters
 
 - front/side/back reference fusion with explicit confidence
 - optional GLB export after procedural generation

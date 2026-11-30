@@ -1,0 +1,45 @@
+{
+  "name": "threejs-sculpt-dna",
+  "version": "0.7.0",
+  "description": "Cross-agent SKILL.md & MCP workflow for editable procedural Three.js & React Three Fiber reconstructions, deterministic Sculpt DNA asset families, headless visual regression MCP, and local Ollama/MLX VLM presets.",
+  "author": {
+    "name": "hyeonsangjeon",
+    "email": "wingnut0310@gmail.com",
+    "url": "https://github.com/hyeonsangjeon"
+  },
+  "homepage": "https://hyeonsangjeon.github.io/threejs-sculpt-dna/",
+  "repository": "https://github.com/hyeonsangjeon/threejs-sculpt-dna",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "claude-plugin",
+    "codex",
+    "github-copilot",
+    "copilot-cli",
+    "mcp",
+    "mcp-server",
+    "skill-md",
+    "threejs",
+    "react-three-fiber",
+    "r3f",
+    "procedural-3d",
+    "procedural-modeling",
+    "deterministic-generation",
+    "visual-regression",
+    "object-reconstruction",
+    "asset-variants",
+    "ollama",
+    "mlx",
+    "webgl",
+    "webgpu"
+  ],
+  "skills": "./skills/",
+  "mcpServers": {
+    "threejs-sculpt-dna-visual-regression": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/adapters/mcp-visual-regression/bin/server.mjs"
+      ]
+    }
+  }
+}

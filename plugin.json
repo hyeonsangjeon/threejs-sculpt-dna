@@ -1,7 +1,7 @@
 {
   "name": "threejs-sculpt-dna",
-  "description": "A verifiable GitHub Copilot workflow for procedural Three.js reconstruction, deterministic asset families, and React Three Fiber runtimes.",
-  "version": "0.6.0",
+  "description": "Cross-agent SKILL.md & MCP workflow for editable procedural Three.js & React Three Fiber reconstructions, deterministic Sculpt DNA families, headless visual regression, and local Ollama/MLX VLM review.",
+  "version": "0.7.0",
   "author": {
     "name": "hyeonsangjeon",
     "email": "wingnut0310@gmail.com",
@@ -13,9 +13,14 @@
   "category": "Developer Tools",
   "keywords": [
     "threejs",
+    "claude-code",
+    "claude-plugin",
     "codex",
     "github-copilot",
     "copilot-cli",
+    "mcp",
+    "mcp-server",
+    "skill-md",
     "procedural-3d",
     "procedural-modeling",
     "react-three-fiber",
@@ -25,11 +30,14 @@
     "image-analysis",
     "object-reconstruction",
     "asset-variants",
+    "ollama",
+    "mlx",
     "webgl",
     "webgpu"
   ],
   "skills": [
     "./skills/object-to-threejs-procedural/",
     "./skills/sculpt-dna-variants/"
-  ]
+  ],
+  "mcpServers": "./.mcp.json"
 }

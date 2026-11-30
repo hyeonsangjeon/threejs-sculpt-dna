@@ -13,3 +13,11 @@ examples/showcase/dist/
 examples/proof-lab/dist/
 examples/react-three-fiber/dist/
 /pages/
+
+# Large media & generated demo outputs (prevent Git history bloat)
+*.mp4
+*.mov
+*.mkv
+*.webm
+dist/
+!adapters/react-three-fiber/dist/

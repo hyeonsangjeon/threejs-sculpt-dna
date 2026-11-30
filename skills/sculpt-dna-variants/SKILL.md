@@ -47,6 +47,10 @@ Scripts are relative to this skill directory:
 - `python3 ../../scripts/visual_regression_matrix.py object-sculpt-spec.json variants/sculpt-dna-manifest.json --out variants/visual-regression-report.json --summary` verifies the deterministic base/variant viewpoint matrix without replacing AI vision.
 - `python3 ../../scripts/generate_threejs_factory.py variants/<variant>.json --out src/createVariantModel.ts` generates the currently unlocked pass for a selected variant.
 
+### Optional Agent-Native Accelerators (MCP & Local VLM)
+
+When the `threejs-sculpt-dna-visual-regression` MCP server is enabled in Claude Code, OpenAI Codex, or GitHub Copilot CLI, agents may call the `sculpt_check_regression_matrix` MCP tool in place of the raw matrix CLI and pair variant contact sheets with local Ollama or Apple Silicon MLX VLM review presets (`scripts/local_vlm_preset.py` / `sculpt_vlm_preset`, zero cloud APIs). These optional accelerators enforce the exact same deterministic matrix, fresh SHA-bound evidence, and independent-reviewer acceptance gates and never waive or weaken per-variant visual review.
+
 ## Required Workflow
 
 1. Validate the base spec with `validate_sculpt_spec.py`.

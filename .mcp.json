@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "threejs-sculpt-dna-visual-regression": {
+      "command": "node",
+      "args": [
+        "./adapters/mcp-visual-regression/bin/server.mjs"
+      ],
+      "cwd": "."
+    }
+  }
+}

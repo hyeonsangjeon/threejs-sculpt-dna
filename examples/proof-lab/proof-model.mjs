@@ -19,6 +19,9 @@ const CLAIM_LABELS = {
   'first-clone-trust': 'First-clone trust',
   'production-flagships': 'Production flagships',
   'self-contained-proof-run': 'Self-contained proof run',
+  'cross-agent-plugin-packaging': 'Cross-agent plugin packaging',
+  'headless-visual-regression-mcp': 'Headless visual regression MCP',
+  'local-vlm-review-presets': 'Local Ollama / MLX VLM presets',
 };
 
 const SOURCE_ROOT = 'https://github.com/hyeonsangjeon/threejs-sculpt-dna/blob/main/';

@@ -1,0 +1,39 @@
+{
+  "name": "@threejs-sculpt-dna/mcp-visual-regression",
+  "version": "0.7.0",
+  "description": "Zero-dependency MCP visual regression server for Three.js Sculpt DNA with headless Chrome WebGL capture and loopback-only local VLM evaluation.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "threejs-sculpt-dna-mcp": "./bin/server.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md"
+  ],
+  "exports": {
+    ".": "./src/tools.mjs",
+    "./protocol": "./src/protocol.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/server.mjs",
+    "test": "node --test test/server.test.mjs"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hyeonsangjeon/threejs-sculpt-dna.git",
+    "directory": "adapters/mcp-visual-regression"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "threejs",
+    "visual-regression",
+    "procedural-3d",
+    "sculpt-dna"
+  ]
+}

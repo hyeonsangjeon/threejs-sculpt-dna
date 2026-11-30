@@ -1,122 +1,99 @@
-# threejs-sculpt-dna — A GitHub Copilot Plugin
+# threejs-sculpt-dna — Cross-Agent Procedural Three.js & R3F Skill + MCP
 
-> Turn a reference image into editable Three.js code with GitHub Copilot.
+> Turn reference images into editable, diffable procedural Three.js & React Three Fiber code — one `SKILL.md` + zero-dep Visual Regression MCP bundle for **Claude Code**, **OpenAI Codex**, and **GitHub Copilot CLI** (with local **Ollama** & **Apple Silicon MLX** VLM presets).
 
 [![Release](https://img.shields.io/github/v/release/hyeonsangjeon/threejs-sculpt-dna?display_name=tag)](https://github.com/hyeonsangjeon/threejs-sculpt-dna/releases/latest)
 [![Quality](https://github.com/hyeonsangjeon/threejs-sculpt-dna/actions/workflows/quality.yml/badge.svg?branch=main)](https://github.com/hyeonsangjeon/threejs-sculpt-dna/actions/workflows/quality.yml)
 [![Live Demo](https://img.shields.io/badge/Live-Repolis%20Demo-19b7a5)](https://hyeonsangjeon.github.io/threejs-sculpt-dna/)
 [![Proof Lab](https://img.shields.io/badge/Proof-6%2F6%20Offline-62dce3)](https://hyeonsangjeon.github.io/threejs-sculpt-dna/proof/)
 [![React Three Fiber](https://img.shields.io/badge/React%20Three%20Fiber-Live%20Adapter-ecbe64)](https://hyeonsangjeon.github.io/threejs-sculpt-dna/react/)
-[![Copilot Plugin](https://img.shields.io/badge/GitHub%20Copilot-Plugin-8957e5)](docs/USER_GUIDE.md)
+[![Cross-Agent](https://img.shields.io/badge/Claude%20Code%20%C2%B7%20Codex%20%C2%B7%20Copilot%20CLI-SKILL.md-8957e5)](docs/USER_GUIDE.md)
+[![MCP Server](https://img.shields.io/badge/MCP-Visual%20Regression-0f766e)](adapters/mcp-visual-regression/README.md)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-[![Rotating high-detail procedural Repolis Tree](assets/repolis-tree-hero.gif)](https://hyeonsangjeon.github.io/threejs-sculpt-dna/)
+<table>
+  <tr>
+    <th>20-Second Split-Screen Workflow Preview</th>
+    <th>Live Code-Native Flagship (Repolis World Tree)</th>
+  </tr>
+  <tr>
+    <td><img src="assets/sculpt-dna-workflow-preview.png" alt="20-second split-screen procedural Three.js workflow preview storyboard"></td>
+    <td><a href="https://hyeonsangjeon.github.io/threejs-sculpt-dna/"><img src="assets/repolis-tree-hero.gif" alt="Rotating high-detail procedural Repolis Tree"></a></td>
+  </tr>
+</table>
 
-Give Copilot an image and get a plain Three.js factory you can read, diff,
-refine, animate, and ship. The workflow builds with procedural geometry instead
-of downloading or hiding an imported mesh.
+<sub>Reproduce the 20-second 1280×720 H.264 split-screen MP4 locally with <code>node tools/build-demo-video.mjs</code> — the generated MP4 stays out of Git history (<code>.gitignore</code>) and embeds cleanly via GitHub release or README attachment.</sub>
 
-**[Try the live model →](https://hyeonsangjeon.github.io/threejs-sculpt-dna/)** ·
-**[See the React Three Fiber runtime →](https://hyeonsangjeon.github.io/threejs-sculpt-dna/react/)** ·
-**[Star on GitHub →](https://github.com/hyeonsangjeon/threejs-sculpt-dna)**
+**[Try the live Repolis Tree →](https://hyeonsangjeon.github.io/threejs-sculpt-dna/)** · **[See the React Three Fiber runtime →](https://hyeonsangjeon.github.io/threejs-sculpt-dna/react/)** · **[Open Proof Lab →](https://hyeonsangjeon.github.io/threejs-sculpt-dna/proof/)** · **[Read the Cross-Agent Guide →](docs/USER_GUIDE.md)**
 
-> If image-to-code Three.js work is on your roadmap, star the repository to keep
-> the workflow, examples, and future releases easy to find.
+**Production Story — Powering [Repolis](https://github.com/hyeonsangjeon/Repolis):** The skyline World Tree landmark in the live [Repolis web experience](https://hyeonsangjeon.github.io/Repolis/) runs on the code-native procedural Three.js factory produced by this exact workflow — **0 imported meshes**, **~100ms generation**, **17,761 branch vertices**, and **2,600 instanced leaves**, editable and diffable right alongside application code.
 
-**Provenance:** the current release combines Sculpt DNA with a reviewed,
-MIT-licensed upstream modeling kernel. The exact imported scope and commit are
-recorded in [`UPSTREAM.md`](UPSTREAM.md).
-
-**Canonical repository:** [`hyeonsangjeon/threejs-sculpt-dna`](https://github.com/hyeonsangjeon/threejs-sculpt-dna).
-Use this path for installs, clones, and links.
+**Provenance:** Combines Sculpt DNA with a reviewed, MIT-licensed upstream modeling kernel ([`UPSTREAM.md`](UPSTREAM.md)). **Canonical repository:** [`hyeonsangjeon/threejs-sculpt-dna`](https://github.com/hyeonsangjeon/threejs-sculpt-dna).
 
 ### Install in one command
 
 ```bash
+# Claude Code (marketplace or local checkout)
+claude plugin marketplace add hyeonsangjeon/threejs-sculpt-dna && claude plugin install threejs-sculpt-dna@threejs-sculpt-dna
+# or local checkout: claude --plugin-dir .
+
+# GitHub Copilot CLI (direct install — auto-loads SKILL.md + .mcp.json)
 copilot plugin install hyeonsangjeon/threejs-sculpt-dna
+
+# OpenAI Codex (manifest: .codex-plugin/plugin.json + ./.mcp.json)
+codex mcp add threejs-sculpt-dna-visual-regression -- node ./adapters/mcp-visual-regression/bin/server.mjs
 ```
 
-Attach a reference image in a new Copilot session and ask:
-
-```text
-Use Three.js Sculpt DNA to rebuild this reference as editable procedural
-Three.js code. Keep it action-ready and do not use an imported mesh.
-```
-
-**You get:** a versioned `ObjectSculptSpec`, a plain Three.js factory, browser
-comparison evidence, action-ready runtime maps, and optional deterministic
-variants. See the complete [reconstruction Skill](skills/object-to-threejs-procedural/SKILL.md).
+Attach a reference image in Claude Code, Codex, or Copilot CLI and ask: *"Use Three.js Sculpt DNA to rebuild this reference as editable procedural Three.js code. Keep it action-ready and do not use an imported mesh."*
+**You get:** a versioned `ObjectSculptSpec`, a plain Three.js / React Three Fiber factory, browser comparison evidence, action-ready runtime maps, and optional deterministic variants. See the complete [reconstruction Skill](skills/object-to-threejs-procedural/SKILL.md).
 
 <details>
 <summary><strong>Why trust it? Inspect the executable proof and runtime contract</strong></summary>
 
 ### Verified release state
 
-**Every release claim below is backed by an executable check, source evidence,
-or a live runtime.** Audit the committed
-[`capability-proof.json`](capability-proof.json) or run the same proof used by
-CI.
+**Every release claim below is backed by an executable check, source evidence, or a live runtime.** Audit [`capability-proof.json`](capability-proof.json) or run the same offline proof used by CI.
 
-| Verifiable contract | `0.6.0` state |
+| Verifiable contract | `0.7.0` state |
 | --- | --- |
-| Capability contract | 11 source-linked claims, including region-aware PBR, self-contained proof, and the optional React Three Fiber runtime |
-| Combined reconstruction surface | modular v4 kernel + adaptive v3.1 + explicit schema-v2 Sculpt DNA compatibility |
-| Python contracts | 295 tests, plus 9 React/R3F lifecycle and real-factory contracts |
-| Executable boundary | 41 declared scripts, network disabled |
-| Production evidence | 3 artifact manifests; Brick 4/4 and Seoul 4/4 family matrices |
-| Reproducible proof | one offline command, 6 fail-closed gates, bounded output plus full-stream/input SHA-256 |
-| React runtime | optional peer-only adapter; seed/variant rebuilds, `useFrame`, nodes, sockets, colliders, destruction groups, stats, exact-once cleanup |
-| Public CI | the same proof command, 6 browser builds, dedicated adapter lifecycle tests, capture/data tests, and dependency audits |
+| Capability contract | 14 source-linked claims: modular v4 kernel, region-aware PBR, React Three Fiber runtime, cross-agent packaging, zero-dep visual regression MCP, and local Ollama/MLX VLM presets |
+| Cross-agent bundle | One `SKILL.md` + `.mcp.json` surface across Claude Code (`.claude-plugin/`), OpenAI Codex (`.codex-plugin/`), and GitHub Copilot CLI (`plugin.json`, `.github/plugin/`) |
+| Visual Regression MCP | Zero-dep Node 22+ stdio server (`adapters/mcp-visual-regression`): 6 tools, direct CDP headless Chrome capture, loopback-only VLM guard |
+| Local VLM presets | 7 offline Ollama & Apple Silicon MLX presets (`presets/vlm/local-vlm-presets.json`), zero cloud APIs, strict SHA-bound verdict parser |
+| Python & JS contracts | 305+ Python tests, 9 React/R3F lifecycle & real-factory contracts, plus zero-dep Node MCP server tests |
+| Executable boundary | 42 declared Python scripts, network disabled (`script-policy.json`) |
+| Production evidence | 3 artifact manifests (Repolis, Brick, Seoul); Brick 4/4 and Seoul 4/4 family matrices |
+| Reproducible proof | One offline command (`python3 scripts/prove.py`), 6 fail-closed gates, bounded output + full-stream/input SHA-256 |
+| React runtime | Optional peer-only `@threejs-sculpt-dna/react-three-fiber` adapter (`/react/`): seed/variant rebuilds, `useFrame`, runtime maps, exact-once cleanup |
 
-[Open the live Proof Lab](https://hyeonsangjeon.github.io/threejs-sculpt-dna/proof/) ·
-[Read the verified capability matrix](docs/VERIFIED_CAPABILITIES.md) ·
-[Audit upstream lineage](UPSTREAM.md) ·
-[Use the fair comparison protocol](docs/FAIR_COMPARISON_PROTOCOL.md)
-
-| You provide | The workflow produces |
-| --- | --- |
-| A reference image or URL, intended use, and target project | Suitability verdict, complexity assessment, versioned `ObjectSculptSpec`, and explicit fidelity limits |
-| Browser feedback during locked sculpt passes | Procedural Three.js factory, generated PBR channels, action-ready runtime maps, comparison evidence, and SHA-bound review history |
-| Optional bounded art-direction controls | Deterministic Sculpt DNA variants, curated family manifest, regression matrix, and host-integration report |
+[Open the live Proof Lab](https://hyeonsangjeon.github.io/threejs-sculpt-dna/proof/) · [Read the verified capability matrix](docs/VERIFIED_CAPABILITIES.md) · [Audit upstream lineage](UPSTREAM.md) · [Use the fair comparison protocol](docs/FAIR_COMPARISON_PROTOCOL.md)
 
 ### 5-minute reproducible check
 
-Clone the canonical repository and run the committed public sample through the same tools used by the production flagships:
+Clone the canonical repository and run the committed public sample through the same offline tools used by the production flagships:
 
 ```bash
 git clone https://github.com/hyeonsangjeon/threejs-sculpt-dna.git
 cd threejs-sculpt-dna
-
 python3 scripts/prove.py
 ```
 
-Expected: `PROOF PASS: 6/6 checks passed`. The runner stays offline and
-read-only unless `--output` explicitly names a JSON destination. It checks the
-executable policy and capability contract, runs the first-clone doctor,
-compiles every Python surface, executes all contracts, and verifies release
-evidence. JSON captures are bounded, while SHA-256 digests of the complete
-streams remain available for integrity checks.
+Expected: `PROOF PASS: 6/6 checks passed` (offline and read-only unless `--output` names a JSON destination).
 
 <details>
 <summary>Inspect the committed sample directly</summary>
 
 ```bash
-python3 scripts/probe_reference_image.py \
-  assets/brick-offroad-reference.jpeg
-
-python3 scripts/validate_sculpt_spec.py \
-  examples/repolis-tree/object-sculpt-spec.json \
-  --strict-quality
-
-python3 scripts/sculpt_pass_orchestrator.py status \
-  examples/repolis-tree/object-sculpt-spec.json
+python3 scripts/probe_reference_image.py assets/brick-offroad-reference.jpeg
+python3 scripts/validate_sculpt_spec.py examples/repolis-tree/object-sculpt-spec.json --strict-quality
+python3 scripts/sculpt_pass_orchestrator.py status examples/repolis-tree/object-sculpt-spec.json
 ```
 
 Expected result: the image probe reports `"technicalSuitability": "pass"`, strict validation prints `PASS`, and the committed flagship reports `currentPass: complete`.
 
 </details>
 
-Then open GitHub Copilot, attach your own reference, and paste:
+Then open Claude Code, OpenAI Codex, or GitHub Copilot CLI, attach your own reference, and paste:
 
 ```text
 Use the object-to-threejs-procedural Skill from threejs-sculpt-dna.
@@ -171,6 +148,45 @@ runtime dependency.
 
 </details>
 
+## 3-Line MCP Visual Regression Setup
+
+The bundled [`@threejs-sculpt-dna/mcp-visual-regression`](adapters/mcp-visual-regression/README.md) stdio server runs on **Node.js 22+** with **zero npm dependencies**. It exposes 6 tools (`sculpt_probe_reference`, `sculpt_render_preview`, `sculpt_compare_visual`, `sculpt_check_regression_matrix`, `sculpt_run_proof`, `sculpt_vlm_preset`) using Chrome DevTools Protocol over built-in `WebSocket` — no Puppeteer or Playwright download required.
+
+```bash
+# Claude Code (also auto-loaded by .claude-plugin/plugin.json)
+claude mcp add threejs-sculpt-dna-visual-regression -- \
+  node /path/to/threejs-sculpt-dna/adapters/mcp-visual-regression/bin/server.mjs
+```
+
+```toml
+# OpenAI Codex (~/.codex/config.toml — or auto-loaded via .codex-plugin/plugin.json + .mcp.json)
+[mcp_servers.threejs_sculpt_dna]
+command = "node"
+args = ["/path/to/threejs-sculpt-dna/adapters/mcp-visual-regression/bin/server.mjs"]
+```
+
+```json
+// GitHub Copilot CLI (~/.copilot/mcp-config.json — auto-loaded via plugin.json + .mcp.json)
+{ "mcpServers": { "threejs-sculpt-dna": { "command": "node", "args": ["/path/to/threejs-sculpt-dna/adapters/mcp-visual-regression/bin/server.mjs"] } } }
+```
+
+## Local Ollama & Apple Silicon MLX VLM Presets
+
+Run independent visual reviews completely offline with **zero cloud APIs** and **zero reference-image egress**. All Python scripts stay strictly network-disabled (`script-policy.json`), and the MCP VLM client rejects every non-loopback host (`127.0.0.1`, `localhost`, `[::1]` only, `redirect: "error"`).
+
+| Backend | Curated Presets (`presets/vlm/local-vlm-presets.json`) | Local Endpoint |
+| --- | --- | --- |
+| **Ollama** (macOS / Linux / Windows) | `ollama-qwen2.5vl-7b`, `ollama-qwen2.5vl-32b`, `ollama-llama3.2-vision-11b`, `ollama-gemma3-12b` | `http://127.0.0.1:11434/api/chat` |
+| **Apple Silicon MLX** (4-bit `mlx-vlm`) | `mlx-qwen2.5vl-7b-4bit`, `mlx-qwen2.5vl-32b-4bit`, `mlx-gemma3-12b-4bit` | `http://127.0.0.1:8080/v1/chat/completions` |
+
+```bash
+# List and validate local VLM presets offline (zero network I/O)
+python3 scripts/local_vlm_preset.py list
+python3 scripts/local_vlm_preset.py validate
+```
+
+See the [Local Ollama & MLX VLM Preset Reference](skills/object-to-threejs-procedural/references/local-vlm-presets.md) and [MCP Visual Regression Guide](skills/object-to-threejs-procedural/references/mcp-visual-regression.md).
+
 ## 03 · Flagship: Repolis Living Archive
 
 [Open the interactive Repolis Tree demo](https://hyeonsangjeon.github.io/threejs-sculpt-dna/)
@@ -223,20 +239,28 @@ optimization, and eight evidence-backed sculpt-pass reviews.
 
 ## Quick Start
 
-1. Install the plugin directly from the canonical repository:
+1. Install the bundle for your coding agent:
 
    ```bash
+   # Claude Code
+   claude plugin marketplace add hyeonsangjeon/threejs-sculpt-dna
+   claude plugin install threejs-sculpt-dna@threejs-sculpt-dna
+
+   # GitHub Copilot CLI
    copilot plugin install hyeonsangjeon/threejs-sculpt-dna
+
+   # OpenAI Codex (manifest: .codex-plugin/plugin.json)
+   codex mcp add threejs-sculpt-dna-visual-regression -- node ./adapters/mcp-visual-regression/bin/server.mjs
    ```
 
-2. Start a new GitHub Copilot session and verify `/skills list` includes:
+2. Start a new session and verify both skills are loaded:
    - `object-to-threejs-procedural`
    - `sculpt-dna-variants`
 
-3. Attach a reference image and ask Copilot to reconstruct it:
+3. Attach a reference image and ask your agent to reconstruct it:
 
    ```text
-   Use Three.js Sculpt DNA for GitHub Copilot.
+   Use Three.js Sculpt DNA (object-to-threejs-procedural + sculpt-dna-variants).
 
    Reconstruct this attached reference as a browser-real-time, action-ready
    procedural Three.js model. Follow the locked sculpt passes, review browser
@@ -246,7 +270,7 @@ optimization, and eight evidence-backed sculpt-pass reviews.
 
 ![GitHub Copilot image prompt using the Repolis Tree reference](assets/github-copilot-image-prompt-example.png)
 
-Read the [complete user guide](docs/USER_GUIDE.md) for production vs preview variants, prompt templates, updates, uninstalling, and troubleshooting.
+Read the [complete cross-agent user guide](docs/USER_GUIDE.md) for Claude Code, Codex, Copilot CLI, MCP setup, local Ollama/MLX VLM presets, production vs preview variants, prompt templates, updates, and troubleshooting.
 
 ## Additional Demo Families
 
@@ -462,8 +486,10 @@ technical probe -> pre-spec assessment -> ObjectSculptSpec
 
 | Layer | Technology | Why it is used |
 | --- | --- | --- |
-| Copilot packaging | Root `plugin.json`, skill directories, `SKILL.md` YAML frontmatter | Native GitHub Copilot plugin discovery and task-triggered instructions |
+| Cross-agent packaging | Root `plugin.json`, `.claude-plugin/{plugin,marketplace}.json`, `.codex-plugin/plugin.json`, `.github/plugin/marketplace.json`, `.mcp.json`, `SKILL.md` YAML frontmatter | One portable skill + MCP bundle across Claude Code, OpenAI Codex, and GitHub Copilot CLI |
 | Agent workflow | Markdown skills and focused reference documents | Keeps visual reasoning, quality gates, and implementation policy readable and editable |
+| Headless visual regression MCP | Zero-dep Node.js 22+ ESM stdio server (`adapters/mcp-visual-regression`), direct CDP over `WebSocket`, loopback static server | Exposes 6 structured tools (`sculpt_probe_reference`, `sculpt_render_preview`, `sculpt_compare_visual`, `sculpt_check_regression_matrix`, `sculpt_run_proof`, `sculpt_vlm_preset`) without Puppeteer or Playwright dependencies |
+| Local VLM review presets | `presets/vlm/local-vlm-presets.json`, network-free `scripts/local_vlm_preset.py`, loopback-only `vlm-client.mjs` | Enables zero-cloud independent visual reviews via Ollama or Apple Silicon MLX (`127.0.0.1` / `localhost` / `::1` only, `redirect: "error"`) |
 | Data contracts | Versioned JSON `ObjectSculptSpec` plus additive render integration contract/snapshots | Separates observed design intent from generated renderer objects, then verifies that host integration preserves the accepted runtime assumptions |
 | Automation | Python 3.10+ standard library | Portable CLIs with no mandatory package installation |
 | CLI surface | `argparse`, `pathlib`, `json` | Predictable file-oriented commands and machine-readable output |
@@ -477,11 +503,11 @@ technical probe -> pre-spec assessment -> ObjectSculptSpec
 | Visual QA | Browser screenshots, custom comparison sheets, semantic feature gates | Makes visual evidence—not code inspection—the acceptance authority |
 | Integration QA | Deterministic renderer/target/layer/view/performance snapshots | Detects host-only rendering regressions without adding a browser runtime dependency or manufacturing an AI pass |
 | Variant engine | `copy`, SHA-256 seed derivation, `random.Random`, rejection sampling | Creates reproducible variants and retries samples until constraints pass |
-| Verification | `unittest`, `tempfile`, `subprocess`, `compileall`, machine-readable proof runs | Tests Python APIs and end-to-end generation, then publishes bounded, hashed evidence without third-party test tools |
+| Verification | `unittest`, `node:test`, `tempfile`, `subprocess`, `compileall`, machine-readable proof runs | Tests Python APIs, MCP stdio server, and end-to-end generation, then publishes bounded, hashed evidence without third-party test tools |
 
 ### Dependency Model
 
-The plugin itself has no required PyPI or npm dependencies. Python scripts operate on JSON and images; generated TypeScript expects the target application to already depend on `three`.
+The Python workflow and MCP server have zero required PyPI or npm dependencies. Python scripts operate on JSON and images; the MCP server runs on Node.js 22+ built-ins; generated TypeScript expects the target application to already depend on `three`.
 
 The browser, TypeScript compiler, bundler, and Three.js version belong to the target project. The plugin intentionally does not install Playwright or Chromium solely for screenshots.
 
@@ -493,6 +519,7 @@ The browser, TypeScript compiler, bundler, and Three.js version belong to the ta
 | `doctor.py` | Run the read-only first-clone health check, including plugin, policy, sample, runtime, duplicate-install, and production-matrix status |
 | `audit_script_policy.py` | Compare every Python executable with the network-disabled trust inventory in `script-policy.json` |
 | `verify_capability_proof.py` | Bind release metadata, upstream provenance, capability claims, evidence files, tests, production matrices, and public CI into one read-only proof |
+| `local_vlm_preset.py` | Validate offline Ollama & Apple Silicon MLX VLM preset registries, build deterministic local reviewer requests, and parse strict SHA-bound verdicts without network I/O |
 | `sculpt.py` | Provide the unified command surface for the adaptive modular workflow |
 | `sculpt_manifest.py` / `sculpt_modules.py` | Manage v4 root manifests and independently authored module specs |
 | `sculpt_geometry.py` | Share the supported procedural geometry registry between validation and TypeScript generation |
@@ -535,18 +562,32 @@ path.
 
 ## Requirements
 
-- GitHub Copilot with plugin support.
+- Claude Code, OpenAI Codex, GitHub Copilot CLI, or any `SKILL.md` / MCP-compatible coding agent.
 - Python 3.10 or newer.
+- Node.js 22 or newer (optional — required only for the zero-dep Visual Regression MCP server or `tools/build-demo-video.mjs`).
 - A Three.js browser project for generated model implementation.
-- React 18/19 and React Three Fiber 8/9 only when using the optional adapter.
-- A rendered screenshot and AI-vision review for visual acceptance.
+- React 18/19 and React Three Fiber 8/9 only when using the optional R3F adapter.
+- A rendered screenshot and AI-vision review (cloud agent vision or local Ollama / Apple Silicon MLX VLM) for visual acceptance.
 
 For non-PNG source images on platforms without macOS `sips`, convert the input to an RGB/RGBA PNG before PBR extraction or comparison-sheet generation.
 
 ## Install
 
-Use exactly one installation source. Current Copilot CLI releases can install
-directly from the canonical repository:
+Use exactly one installation source per agent.
+
+**Claude Code:**
+
+```bash
+claude plugin marketplace add hyeonsangjeon/threejs-sculpt-dna
+claude plugin install threejs-sculpt-dna@threejs-sculpt-dna
+# or local checkout: claude --plugin-dir .
+```
+
+**OpenAI Codex:**
+
+Load `.codex-plugin/plugin.json` (which bundles `./skills/` and `./.mcp.json`), or register the MCP server directly via `codex mcp add`.
+
+**GitHub Copilot CLI:**
 
 ```bash
 copilot plugin install hyeonsangjeon/threejs-sculpt-dna
@@ -937,6 +978,24 @@ The workflow blocks progress when:
 
 ```text
 plugin.json
+.mcp.json
+.claude-plugin/
+├── plugin.json
+└── marketplace.json
+.codex-plugin/
+└── plugin.json
+adapters/
+├── mcp-visual-regression/
+│   ├── bin/server.mjs
+│   ├── src/
+│   └── test/server.test.mjs
+└── react-three-fiber/
+    └── ...
+presets/
+└── vlm/
+    └── local-vlm-presets.json
+tools/
+└── build-demo-video.mjs
 skills/
 ├── object-to-threejs-procedural/
 │   ├── SKILL.md
@@ -945,6 +1004,7 @@ skills/
     ├── SKILL.md
     └── references/
 scripts/
+├── local_vlm_preset.py
 ├── prove.py
 ├── render_integration_contract.py
 ├── sculpt_dna.py
@@ -962,6 +1022,8 @@ examples/
 └── repolis-tree/
     └── ...
 tests/
+├── test_local_vlm_presets.py
+├── test_mcp_visual_regression.py
 ├── test_render_integration_contract.py
 ├── test_sculpt_dna.py
 └── test_visual_regression_matrix.py

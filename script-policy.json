@@ -49,6 +49,12 @@
       "subprocesses": []
     },
     {
+      "path": "scripts/local_vlm_preset.py",
+      "mode": "generated-output",
+      "network": false,
+      "subprocesses": []
+    },
+    {
       "path": "scripts/make_visual_comparison_sheet.py",
       "mode": "generated-output",
       "network": false,
