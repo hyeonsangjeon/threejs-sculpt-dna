@@ -69,6 +69,15 @@ class AssetTests(unittest.TestCase):
         self.assertNotIn(b"Exif\x00\x00", raw)
         self.assertNotIn(b"eXIf", raw)
 
+    def test_workflow_demo_gif_is_readme_ready(self) -> None:
+        path = ROOT / "assets" / "sculpt-dna-workflow-demo.gif"
+        self.assertTrue(path.is_file(), "missing workflow demo GIF")
+        raw = path.read_bytes()
+        self.assertTrue(raw.startswith(b"GIF89a"), "workflow demo GIF must be GIF89a")
+        self.assertLess(len(raw), 4_500_000)
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("assets/sculpt-dna-workflow-demo.gif", readme)
+
     def test_no_large_video_binaries_committed(self) -> None:
         video_suffixes = {".mp4", ".mov", ".mkv", ".webm"}
         offending: list[str] = []
