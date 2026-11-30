@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { access, mkdir, readdir, readFile, realpath, rm, stat, writeFile } from 'node:fs/promises';
 import http from 'node:http';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -625,29 +626,89 @@ async function openWebSocket(wsUrl, timeoutMs) {
   });
 }
 
-async function stopChildProcess(child, timeoutMs = 4000) {
-  if (!child || child.exitCode !== null || child.signalCode !== null) return;
-  const closed = new Promise((resolve) => child.once('exit', resolve));
-  try {
-    child.kill('SIGTERM');
-  } catch {
-    return;
-  }
-  let timer;
-  const exited = await Promise.race([
-    closed.then(() => true),
-    new Promise((resolve) => {
-      timer = setTimeout(() => resolve(false), timeoutMs);
-    }),
-  ]);
-  clearTimeout(timer);
-  if (!exited && child.exitCode === null && child.signalCode === null) {
+function killChildTree(child, signal) {
+  if (!child || !child.pid) return;
+  if (process.platform !== 'win32') {
     try {
-      child.kill('SIGKILL');
-    } catch {
-      // ignore
+      process.kill(-child.pid, signal);
+      return;
+    } catch (error) {
+      if (error?.code === 'ESRCH') return;
     }
-    await closed;
+  }
+  try {
+    child.kill(signal);
+  } catch {
+    // ignore already-exited child
+  }
+}
+
+async function stopChildProcess(child, timeoutMs = 4000) {
+  if (!child) return;
+  const isExited = () => child.exitCode !== null || child.signalCode !== null;
+  const closed = new Promise((resolve) => {
+    if (isExited()) {
+      resolve();
+      return;
+    }
+    let done = false;
+    const finish = () => {
+      if (!done) {
+        done = true;
+        resolve();
+      }
+    };
+    child.once('close', finish);
+    child.once('exit', finish);
+  });
+
+  if (!isExited()) {
+    killChildTree(child, 'SIGTERM');
+    let timer;
+    const exited = await Promise.race([
+      closed.then(() => true),
+      new Promise((resolve) => {
+        timer = setTimeout(() => resolve(false), timeoutMs);
+      }),
+    ]);
+    clearTimeout(timer);
+    if (!exited && !isExited()) {
+      killChildTree(child, 'SIGKILL');
+      let killTimer;
+      await Promise.race([
+        closed,
+        new Promise((resolve) => {
+          killTimer = setTimeout(resolve, 2000);
+        }),
+      ]);
+      clearTimeout(killTimer);
+    }
+  } else {
+    // Ensure any lingering Chromium helper sub-processes in the same process group are stopped.
+    killChildTree(child, 'SIGKILL');
+  }
+}
+
+async function removeProfileDir(profileDir) {
+  const retryable = new Set(['ENOTEMPTY', 'EBUSY', 'EPERM', 'EACCES']);
+  for (let attempt = 0; attempt < 8; attempt += 1) {
+    try {
+      await rm(profileDir, {
+        recursive: true,
+        force: true,
+        maxRetries: 8,
+        retryDelay: 150,
+      });
+      return;
+    } catch (error) {
+      if (!retryable.has(error?.code) || attempt === 7) {
+        process.stderr.write(
+          `[threejs-sculpt-dna-mcp] warning: failed to remove temporary Chrome profile ${profileDir}: ${error?.message ?? error}\n`,
+        );
+        return;
+      }
+      await new Promise((resolve) => setTimeout(resolve, 150 * (attempt + 1)));
+    }
   }
 }
 
@@ -739,7 +800,7 @@ async function captureWithChromeCdp({
   try {
     child = spawn(chromeBin, chromeArgs, {
       stdio: ['ignore', 'ignore', 'pipe'],
-      detached: false,
+      detached: process.platform !== 'win32',
     });
 
     const wsUrl = await new Promise((resolve, reject) => {
@@ -886,7 +947,7 @@ async function captureWithChromeCdp({
       cdp.close();
     }
     await stopChildProcess(child);
-    await rm(profileDir, { recursive: true, force: true });
+    await removeProfileDir(profileDir);
   }
 }
 
@@ -1062,7 +1123,7 @@ export async function renderPreview({
         viewport: resolvedViewport,
         readyGlobal: resolvedReadyGlobal,
         timeoutMs: resolvedTimeoutMs,
-        profileParentDir: path.dirname(resolvedOutPath),
+        profileParentDir: os.tmpdir(),
         noSandbox,
       });
 

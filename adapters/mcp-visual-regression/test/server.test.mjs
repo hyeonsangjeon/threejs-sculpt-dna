@@ -53,7 +53,12 @@ before(async () => {
 
 after(async () => {
   if (scratchDir) {
-    await rm(scratchDir, { recursive: true, force: true });
+    await rm(scratchDir, {
+      recursive: true,
+      force: true,
+      maxRetries: 10,
+      retryDelay: 150,
+    });
   }
 });
 
@@ -238,14 +243,14 @@ describe('Live MCP tool calls against committed repository fixtures', () => {
       params: {
         name: 'sculpt_compare_visual',
         arguments: {
-          referencePath: 'assets/brick-offroad-reference.jpeg',
+          referencePath: 'assets/brick-offroad-sculpt-dna-result.png',
           renderPath: 'assets/brick-offroad-hero.png',
           outSheetPath,
           includeDiagnostics: true,
         },
       },
     });
-    assert.equal(res.result.isError, false);
+    assert.equal(res.result.isError, false, JSON.stringify(res.result.structuredContent));
     const data = res.result.structuredContent;
     assert.equal(data.ok, true);
     assert.match(data.comparisonSha256, /^[0-9a-f]{64}$/);
@@ -709,7 +714,7 @@ describe('Loopback-only local VLM client (Ollama & Apple Silicon MLX)', () => {
       params: {
         name: 'sculpt_compare_visual',
         arguments: {
-          referencePath: 'assets/brick-offroad-reference.jpeg',
+          referencePath: 'assets/brick-offroad-sculpt-dna-result.png',
           renderPath: 'assets/brick-offroad-hero.png',
           outSheetPath,
           vlmPreset: 'ollama-qwen2.5vl-7b',
@@ -720,7 +725,7 @@ describe('Loopback-only local VLM client (Ollama & Apple Silicon MLX)', () => {
         },
       },
     });
-    assert.equal(res.result.isError, false);
+    assert.equal(res.result.isError, false, JSON.stringify(res.result.structuredContent));
     const data = res.result.structuredContent;
     assert.equal(data.ok, true);
     assert.equal(data.localVlm.ok, true);

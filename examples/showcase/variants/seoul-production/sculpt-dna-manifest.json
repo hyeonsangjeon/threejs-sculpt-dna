@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "sourceSpec": "object-sculpt-spec.json",
-  "sourceSpecSha256": "3bc9fc4008cf16ba400fbffd40228f26abc61e17e203e0e87eae9d15d4ce5fdf",
+  "sourceSpecSha256": "236aafb1f86149ac82d3dfffec52db6d58929177fa3025cd9c43ed66990f53ea",
   "rootSeed": 20260712,
   "count": 3,
   "variants": [
@@ -180,7 +180,7 @@
         "interaction-pass",
         "optimization-pass"
       ],
-      "performanceEvidenceSha256": "d6ec8401c8552f3670decf8ec2ef570dea985b21cfa3dc97ba37ab8e309072fc"
+      "performanceEvidenceSha256": "fe87504ffeae90ecd4b6177338786061cf444c2e610e4ea4e8e655f88cbdb7db"
     },
     {
       "variantId": "seoul-palace-hero-v002",
@@ -357,7 +357,7 @@
         "interaction-pass",
         "optimization-pass"
       ],
-      "performanceEvidenceSha256": "d6ec8401c8552f3670decf8ec2ef570dea985b21cfa3dc97ba37ab8e309072fc"
+      "performanceEvidenceSha256": "fe87504ffeae90ecd4b6177338786061cf444c2e610e4ea4e8e655f88cbdb7db"
     },
     {
       "variantId": "seoul-palace-hero-v003",
@@ -534,7 +534,7 @@
         "interaction-pass",
         "optimization-pass"
       ],
-      "performanceEvidenceSha256": "d6ec8401c8552f3670decf8ec2ef570dea985b21cfa3dc97ba37ab8e309072fc"
+      "performanceEvidenceSha256": "fe87504ffeae90ecd4b6177338786061cf444c2e610e4ea4e8e655f88cbdb7db"
     }
   ],
   "samplingMode": "coverage-curated",
@@ -592,7 +592,7 @@
     "canonicalReleaseReviewId": "optimization-pass-canonical-release-2026-08-14T07:29:35.173272+00:00",
     "variantPerformanceEvidence": {
       "path": "examples/seoul-palace-hero/evidence/variant-runtime-metrics.json",
-      "sha256": "d6ec8401c8552f3670decf8ec2ef570dea985b21cfa3dc97ba37ab8e309072fc",
+      "sha256": "fe87504ffeae90ecd4b6177338786061cf444c2e610e4ea4e8e655f88cbdb7db",
       "binding": "local-sha256"
     }
   }

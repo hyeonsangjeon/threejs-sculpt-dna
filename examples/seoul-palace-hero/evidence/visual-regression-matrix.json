@@ -9,9 +9,9 @@
   },
   "inputs": {
     "baseSpec": "examples/seoul-challenge/object-sculpt-spec.json",
-    "baseSpecSha256": "3bc9fc4008cf16ba400fbffd40228f26abc61e17e203e0e87eae9d15d4ce5fdf",
+    "baseSpecSha256": "236aafb1f86149ac82d3dfffec52db6d58929177fa3025cd9c43ed66990f53ea",
     "curatedManifest": "examples/showcase/variants/seoul-production/sculpt-dna-manifest.json",
-    "curatedManifestSha256": "c041dec17406c627f4f08ed8521e4cf0262a3f95fab8d33eb3396789a3b38730"
+    "curatedManifestSha256": "55f1f180c2a91bb549cda9de5ff5dad7f74f02a5cd9f224e2a9763aad37aafd1"
   },
   "policy": {
     "authoritativeReview": "latest-per-pass",
@@ -39,7 +39,7 @@
       "id": "base",
       "role": "base",
       "path": "examples/seoul-challenge/object-sculpt-spec.json",
-      "sha256": "3bc9fc4008cf16ba400fbffd40228f26abc61e17e203e0e87eae9d15d4ce5fdf",
+      "sha256": "236aafb1f86149ac82d3dfffec52db6d58929177fa3025cd9c43ed66990f53ea",
       "variantIndex": 0,
       "targetName": "Seoul Palace Scene Challenge"
     },
@@ -47,7 +47,7 @@
       "id": "seoul-palace-hero-v001",
       "role": "variant",
       "path": "examples/showcase/variants/seoul-production/seoul-palace-hero-v001.json",
-      "sha256": "7357edd2e6288473bd3436537efd1f56ee5fa438e431aad0e178d78a03fe80cf",
+      "sha256": "7fe0e92b50dcce43210c430873e2234cee667cb21bbf19ee9ffaff166bf68340",
       "variantIndex": 1,
       "targetName": "Seoul Palace Scene Challenge"
     },
@@ -55,7 +55,7 @@
       "id": "seoul-palace-hero-v002",
       "role": "variant",
       "path": "examples/showcase/variants/seoul-production/seoul-palace-hero-v002.json",
-      "sha256": "7102bb58d8539f093900921dd322ad3a025c91646f15840402dc66dfe97eeecc",
+      "sha256": "e1d89e7a54a62c379b8b5e06e1bae32d23e8cc1fcca6c18f20b2d69673e5eff1",
       "variantIndex": 2,
       "targetName": "Seoul Palace Scene Challenge"
     },
@@ -63,7 +63,7 @@
       "id": "seoul-palace-hero-v003",
       "role": "variant",
       "path": "examples/showcase/variants/seoul-production/seoul-palace-hero-v003.json",
-      "sha256": "b8fcf492f15c1df7940898dd4cfa1ebd1a3faf197fd5009fad73d1253200724c",
+      "sha256": "d90dd7cbd347a35483c6c9d7cb1943de0bb694d517d195fb04dee7ef3173ae8e",
       "variantIndex": 3,
       "targetName": "Seoul Palace Scene Challenge"
     }
