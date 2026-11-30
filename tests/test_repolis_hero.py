@@ -101,6 +101,11 @@ class RepolisHeroTests(unittest.TestCase):
         self.assertIn("aria-pressed", source)
         self.assertIn("const captureMode = query.get('capture') === '1'", source)
         self.assertIn("canonicalElapsed", source)
+        self.assertLess(
+            source.index("let disposed = false;"),
+            source.index("\nrender();"),
+            "disposed must be initialized before initial render() call (avoid TDZ ReferenceError)",
+        )
         capture = (
             ROOT / "examples" / "repolis-hero" / "scripts" / "capture.mjs"
         ).read_text(encoding="utf-8")

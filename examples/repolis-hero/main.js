@@ -235,6 +235,7 @@ window.__setHeroVariant = (variant) => {
 
 let renderedFrames = 0;
 let animationFrameId = null;
+let disposed = false;
 function scheduleNextFrame() {
   if (disposed || animationFrameId !== null) return;
   if (!captureMode && document.hidden) return;
@@ -291,7 +292,6 @@ function handleResize() {
 }
 window.addEventListener('resize', handleResize);
 
-let disposed = false;
 function disposeScene(event) {
   if (disposed || event?.persisted) return;
   disposed = true;
