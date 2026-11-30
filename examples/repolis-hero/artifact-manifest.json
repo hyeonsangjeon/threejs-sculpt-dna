@@ -31,8 +31,8 @@
   },
   "sourceSha256": {
     "index.html": "6f4ec015bb48c31543ae7e06cd2e7d01a89e4e86cfc6c366ee98cb8d7aa73e14",
-    "main.js": "e8c919665e4b20f5ec7e6de7da2b7bf2864106d24e6e29f72aa51630fd335907",
-    "style.css": "ff4264ad4f8c6d966a5d1eb1ff97dbe279fdf75d8124ceea4ddb58aa9394ff61",
+    "main.js": "f7e6b8f7118db123375959236e6da977d3554ccd2bf49e21b412fed63b19e35f",
+    "style.css": "b7859bfe9d2b27997476415d9e3051ca55d3105c8930a97640cd39f38a07fa7a",
     "repolis-output/createRepolisHero.js": "65bd7fc76013ee0f11898174095556d581be64ea8f15e76e090fb8955a17d0e3",
     "repolis-output/repolis-hero-profile.json": "dbd376bb180aae1d1d93ed579ea3a3558cbd8e397f6da9ed853f0b1325916351",
     "../repolis-tree/object-sculpt-spec.json": "9556e708ace61dbd2a4128700e41ec8dac3d0c930f0e85e09cc2915013aa40d8",

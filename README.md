@@ -13,16 +13,16 @@
 
 <table>
   <tr>
-    <th>20-Second Split-Screen Workflow Demo</th>
+    <th>20-Second Split-Screen Workflow Preview</th>
     <th>Live Code-Native Flagship (Repolis World Tree)</th>
   </tr>
   <tr>
-    <td><a href="https://github.com/hyeonsangjeon/threejs-sculpt-dna/releases/download/v0.7.0/threejs-sculpt-dna-demo-20s.mp4"><img src="assets/sculpt-dna-workflow-demo.gif" alt="20-second split-screen procedural Three.js workflow demo"></a></td>
+    <td><a href="https://github.com/hyeonsangjeon/threejs-sculpt-dna/releases/download/v0.7.0/threejs-sculpt-dna-demo-20s.mp4"><img src="assets/sculpt-dna-workflow-preview.png" alt="20-second split-screen procedural Three.js workflow preview storyboard (click to open full 1280×720 H.264 MP4)"></a></td>
     <td><a href="https://hyeonsangjeon.github.io/threejs-sculpt-dna/"><img src="assets/repolis-tree-hero.gif" alt="Rotating high-detail procedural Repolis Tree"></a></td>
   </tr>
 </table>
 
-<sub>Click the demo GIF for the <a href="https://github.com/hyeonsangjeon/threejs-sculpt-dna/releases/download/v0.7.0/threejs-sculpt-dna-demo-20s.mp4">full-resolution 1280×720 H.264 MP4</a> (or view the <a href="assets/sculpt-dna-workflow-preview.png">static 4-panel storyboard</a>). Reproduce the MP4 locally with <code>node tools/build-demo-video.mjs</code> — generated <code>.mp4</code> files remain excluded from Git history via <code>.gitignore</code>.</sub>
+<sub>Click the storyboard above for the <a href="https://github.com/hyeonsangjeon/threejs-sculpt-dna/releases/download/v0.7.0/threejs-sculpt-dna-demo-20s.mp4">full-resolution 20-second 1280×720 H.264 MP4</a> (kept out of Git history via <code>.gitignore</code>; reproduce locally with <code>node tools/build-demo-video.mjs</code>). Only one animated GIF auto-plays on load to keep README scrolling smooth in Chrome.</sub>
 
 **[Try the live Repolis Tree →](https://hyeonsangjeon.github.io/threejs-sculpt-dna/)** · **[See the React Three Fiber runtime →](https://hyeonsangjeon.github.io/threejs-sculpt-dna/react/)** · **[Open Proof Lab →](https://hyeonsangjeon.github.io/threejs-sculpt-dna/proof/)** · **[Read the Cross-Agent Guide →](docs/USER_GUIDE.md)**
 
@@ -282,7 +282,14 @@ Brick and Seoul are now evidence-backed production flagships. Every generated va
 
 **Reference** → **Sculpt DNA variants** → **Flagship**
 
+[![Brick Off-Road Explorer flagship render (click to open interactive 3D demo)](assets/brick-offroad-hero.png)](https://hyeonsangjeon.github.io/threejs-sculpt-dna/brick/)
+
+<details>
+<summary>Play rotating turntable GIF (4s)</summary>
+
 ![Rotating procedural Brick Off-Road Explorer](assets/brick-offroad-hero.gif)
+
+</details>
 
 <sub>Built and visually reviewed with GitHub Copilot · GPT-5.6 Sol.</sub>
 
@@ -324,7 +331,14 @@ imported meshes**.
 
 **Reference** → **Intermediate preview** → **Flagship**
 
+[![Seoul Palace Scene flagship render (click to open interactive 3D demo)](assets/seoul-palace-hero.png)](https://hyeonsangjeon.github.io/threejs-sculpt-dna/seoul/)
+
+<details>
+<summary>Play rotating turntable GIF (4s)</summary>
+
 ![Cinematic procedural Seoul Palace Scene](assets/seoul-palace-hero.gif)
+
+</details>
 
 <sub>Built and visually reviewed with GitHub Copilot · GPT-5.6 Sol.</sub>
 

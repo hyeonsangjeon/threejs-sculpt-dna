@@ -30,13 +30,21 @@ const stage = REPOLIS_STAGES.includes(query.get('stage'))
   ? query.get('stage')
   : 'full';
 const sceneContainer = document.querySelector('#scene');
+const maxPixelRatio = captureMode ? 2 : 1.5;
+const shadowMapSize = captureMode ? 4096 : 2048;
+const bloomSize = (width, height) => (
+  captureMode
+    ? new THREE.Vector2(width, height)
+    : new THREE.Vector2(Math.max(1, Math.floor(width / 2)), Math.max(1, Math.floor(height / 2)))
+);
+
 const renderer = new THREE.WebGLRenderer({
   antialias: true,
   alpha: true,
   preserveDrawingBuffer: captureMode,
   powerPreference: 'high-performance',
 });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxPixelRatio));
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -67,7 +75,7 @@ controls.update();
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 const bloom = new UnrealBloomPass(
-  new THREE.Vector2(window.innerWidth, window.innerHeight),
+  bloomSize(window.innerWidth, window.innerHeight),
   0.5,
   0.36,
   0.88,
@@ -80,7 +88,7 @@ function setupEnvironment() {
   const key = new THREE.DirectionalLight(0xFFE2B6, 3.3);
   key.position.set(-9, 16, 11);
   key.castShadow = true;
-  key.shadow.mapSize.set(4096, 4096);
+  key.shadow.mapSize.set(shadowMapSize, shadowMapSize);
   key.shadow.camera.left = -14;
   key.shadow.camera.right = 14;
   key.shadow.camera.top = 16;
@@ -147,7 +155,11 @@ let activeVariant = Number.isFinite(initialVariant)
   ? ((initialVariant % REPOLIS_VARIANTS.length) + REPOLIS_VARIANTS.length) % REPOLIS_VARIANTS.length
   : 0;
 let hero = null;
-let autoRotate = !captureMode && query.get('motion') !== '0';
+const prefersReducedMotion = !captureMode
+  && query.get('motion') === null
+  && typeof window.matchMedia === 'function'
+  && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let autoRotate = !captureMode && query.get('motion') !== '0' && !prefersReducedMotion;
 let elapsed = 0;
 const clock = new THREE.Clock();
 const motionButton = document.querySelector('#toggle-motion');
@@ -223,8 +235,18 @@ window.__setHeroVariant = (variant) => {
 
 let renderedFrames = 0;
 let animationFrameId = null;
+function scheduleNextFrame() {
+  if (disposed || animationFrameId !== null) return;
+  if (!captureMode && document.hidden) return;
+  if (!captureMode || renderedFrames < 4) {
+    animationFrameId = requestAnimationFrame(render);
+  }
+}
+
 function render() {
   animationFrameId = null;
+  if (disposed) return;
+  if (!captureMode && document.hidden) return;
   const delta = captureMode ? 0 : Math.min(clock.getDelta(), 0.05);
   elapsed = captureMode ? canonicalElapsed : elapsed + delta;
   controls.update();
@@ -239,17 +261,33 @@ function render() {
       ? { frozen: true, canonicalElapsed }
       : { frozen: false };
   }
-  if (!captureMode || renderedFrames < 4) {
-    animationFrameId = requestAnimationFrame(render);
-  }
+  scheduleNextFrame();
 }
+
+function handleVisibilityChange() {
+  if (captureMode || disposed) return;
+  if (document.hidden) {
+    if (animationFrameId !== null) {
+      cancelAnimationFrame(animationFrameId);
+      animationFrameId = null;
+    }
+    return;
+  }
+  clock.getDelta();
+  scheduleNextFrame();
+}
+document.addEventListener('visibilitychange', handleVisibilityChange);
+
 render();
 
 function handleResize() {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, maxPixelRatio));
   renderer.setSize(window.innerWidth, window.innerHeight);
   composer.setSize(window.innerWidth, window.innerHeight);
+  const nextBloom = bloomSize(window.innerWidth, window.innerHeight);
+  bloom.setSize(nextBloom.x, nextBloom.y);
 }
 window.addEventListener('resize', handleResize);
 
@@ -257,7 +295,11 @@ let disposed = false;
 function disposeScene(event) {
   if (disposed || event?.persisted) return;
   disposed = true;
-  if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
+  if (animationFrameId !== null) {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
+  }
+  document.removeEventListener('visibilitychange', handleVisibilityChange);
   window.removeEventListener('resize', handleResize);
   window.removeEventListener('pagehide', disposeScene);
   controls.dispose();

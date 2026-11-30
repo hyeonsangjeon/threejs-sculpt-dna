@@ -80,14 +80,13 @@ h1 {
 
 .proof span {
   padding: 7px 10px;
-  border: 1px solid rgba(225, 235, 231, 0.16);
+  border: 1px solid rgba(225, 235, 231, 0.18);
   border-radius: 999px;
-  background: rgba(5, 13, 19, 0.45);
+  background: rgba(5, 13, 19, 0.82);
   color: #d8e2df;
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  backdrop-filter: blur(10px);
 }
 
 .project-actions {
@@ -104,14 +103,13 @@ h1 {
   align-items: center;
   justify-content: center;
   padding: 0 14px;
-  border: 1px solid rgba(225, 235, 231, 0.22);
+  border: 1px solid rgba(225, 235, 231, 0.24);
   border-radius: 999px;
-  background: rgba(5, 13, 19, 0.66);
+  background: rgba(5, 13, 19, 0.84);
   color: #d8e2df;
   font-size: 11px;
   font-weight: 700;
   text-decoration: none;
-  backdrop-filter: blur(12px);
   transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
 }
 
@@ -144,10 +142,9 @@ h1 {
   align-items: center;
   gap: 1px;
   padding: 3px;
-  border: 1px solid rgba(225, 235, 231, 0.16);
+  border: 1px solid rgba(225, 235, 231, 0.18);
   border-radius: 999px;
-  background: rgba(5, 13, 19, 0.58);
-  backdrop-filter: blur(12px);
+  background: rgba(5, 13, 19, 0.84);
 }
 
 .flagship-pager a {
@@ -180,22 +177,21 @@ h1 {
 }
 
 button {
-  border: 1px solid rgba(225, 235, 231, 0.18);
+  border: 1px solid rgba(225, 235, 231, 0.2);
   border-radius: 999px;
   padding: 7px 10px;
-  background: rgba(5, 13, 19, 0.56);
+  background: rgba(5, 13, 19, 0.84);
   color: #dce8e5;
   font: inherit;
   font-size: 10px;
   cursor: pointer;
-  backdrop-filter: blur(12px);
   transition: border-color 160ms ease, background 160ms ease, color 160ms ease;
 }
 
 button:hover,
 button:focus-visible {
   border-color: rgba(255, 198, 92, 0.7);
-  background: rgba(24, 36, 40, 0.8);
+  background: rgba(24, 36, 40, 0.88);
   color: #fff3d4;
 }
 
@@ -210,10 +206,9 @@ button:focus-visible {
   align-items: end;
   padding: 14px 17px;
   min-width: 210px;
-  border: 1px solid rgba(225, 235, 231, 0.16);
+  border: 1px solid rgba(225, 235, 231, 0.18);
   border-radius: 16px;
-  background: rgba(4, 12, 18, 0.58);
-  backdrop-filter: blur(14px);
+  background: rgba(4, 12, 18, 0.86);
 }
 
 .variant-label {
@@ -272,8 +267,7 @@ button:focus-visible {
 }
 
 .reference-dialog::backdrop {
-  background: rgba(1, 5, 8, 0.82);
-  backdrop-filter: blur(7px);
+  background: rgba(1, 5, 8, 0.86);
 }
 
 .reference-dialog img {
