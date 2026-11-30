@@ -28,11 +28,67 @@ class PluginManifestTests(unittest.TestCase):
     def test_public_brand_name_does_not_include_cli(self) -> None:
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
         self.assertTrue(
+            readme.startswith(
+                "# threejs-sculpt-dna — Cross-Agent Procedural Three.js & R3F Skill + MCP"
+            )
+        )
+        self.assertFalse(
             readme.startswith("# threejs-sculpt-dna — A GitHub Copilot Plugin")
         )
         self.assertNotIn(
             "# Three.js Sculpt DNA for GitHub Copilot CLI",
             readme,
+        )
+
+    def test_cross_agent_manifests_and_mcp_config_match_root_plugin(self) -> None:
+        plugin = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))
+        claude_plugin = json.loads(
+            (ROOT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8")
+        )
+        claude_marketplace = json.loads(
+            (ROOT / ".claude-plugin" / "marketplace.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        codex_plugin = json.loads(
+            (ROOT / ".codex-plugin" / "plugin.json").read_text(encoding="utf-8")
+        )
+        mcp_config = json.loads((ROOT / ".mcp.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(plugin["mcpServers"], "./.mcp.json")
+
+        for label, manifest in (
+            (".claude-plugin/plugin.json", claude_plugin),
+            (".codex-plugin/plugin.json", codex_plugin),
+        ):
+            with self.subTest(manifest=label):
+                self.assertEqual(manifest["name"], plugin["name"])
+                self.assertEqual(manifest["version"], plugin["version"])
+                self.assertEqual(manifest["license"], plugin["license"])
+                self.assertEqual(manifest["skills"], "./skills/")
+
+        self.assertEqual(codex_plugin["mcpServers"], "./.mcp.json")
+        claude_mcp = claude_plugin["mcpServers"]["threejs-sculpt-dna-visual-regression"]
+        self.assertEqual(claude_mcp["command"], "node")
+        self.assertEqual(
+            claude_mcp["args"],
+            ["${CLAUDE_PLUGIN_ROOT}/adapters/mcp-visual-regression/bin/server.mjs"],
+        )
+
+        self.assertEqual(len(claude_marketplace["plugins"]), 1)
+        claude_entry = claude_marketplace["plugins"][0]
+        self.assertEqual(claude_entry["name"], plugin["name"])
+        self.assertEqual(claude_entry["version"], plugin["version"])
+        self.assertEqual(claude_entry["source"], ".")
+
+        root_mcp = mcp_config["mcpServers"]["threejs-sculpt-dna-visual-regression"]
+        self.assertEqual(root_mcp["command"], "node")
+        self.assertEqual(
+            root_mcp["args"],
+            ["./adapters/mcp-visual-regression/bin/server.mjs"],
+        )
+        self.assertTrue(
+            (ROOT / "adapters" / "mcp-visual-regression" / "bin" / "server.mjs").is_file()
         )
 
     def test_readme_and_manual_document_direct_and_optional_marketplace_install(self) -> None:
@@ -46,6 +102,18 @@ class PluginManifestTests(unittest.TestCase):
             self.assertIn(f"copilot plugin install {repository}", document)
             self.assertIn(install, document)
             self.assertIn(repository, document)
+            self.assertIn(
+                f"claude plugin marketplace add {repository}",
+                document,
+            )
+            self.assertIn("claude --plugin-dir .", document)
+            self.assertIn(".codex-plugin/plugin.json", document)
+            self.assertIn(
+                "adapters/mcp-visual-regression/bin/server.mjs",
+                document,
+            )
+            self.assertIn("presets/vlm/local-vlm-presets.json", document)
+            self.assertIn("scripts/local_vlm_preset.py", document)
         self.assertIn(
             "assets/github-copilot-image-prompt-example.png",
             readme,
@@ -88,6 +156,9 @@ class PluginManifestTests(unittest.TestCase):
             "skills/object-to-threejs-procedural/SKILL.md",
             "### Install in one command",
             "copilot plugin install hyeonsangjeon/threejs-sculpt-dna",
+            "claude plugin marketplace add hyeonsangjeon/threejs-sculpt-dna",
+            "claude --plugin-dir .",
+            ".codex-plugin/plugin.json",
             "### Verified release state",
             "capability-proof.json",
             "python3 scripts/prove.py",

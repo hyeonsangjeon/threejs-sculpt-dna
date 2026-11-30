@@ -7938,7 +7938,7 @@
       "renderScreenshot": "examples/seoul-palace-hero/evidence/final.png",
       "comparisonImage": "examples/seoul-palace-hero/evidence/final-comparison.png",
       "cameraView": "reference-aerial-canonical-release",
-      "notes": "Source, render, comparison, and six deterministic visual views are unchanged. Only the dev-only nanoid lock entry and declared runtime identity changed; normalized production bundles are byte-equivalent.",
+      "notes": "Source, render, comparison, and six deterministic visual views are unchanged. Only dev-only audited build/capture dependencies (nanoid, puppeteer-core, source-map-js, vite) and declared runtime identity changed; normalized production bundles are byte-equivalent.",
       "aiVisionNotes": "Independent multiview review accepts the stylized reconstruction at 0.87. Hidden topology, unseen elevations, and exact material properties remain unverified from one aerial source.",
       "referenceSha256": "c227a3ac8958b14cf64e7e95b0943f9cdc1ab9455beca2b9ab8fb1f6d0931290",
       "referenceBinding": "local-sha256",
@@ -7995,12 +7995,12 @@
         },
         {
           "path": "examples/seoul-palace-hero/evidence/optimization-metrics.json",
-          "sha256": "1dacc4d81ca36e8e1aa87ef5a899ae3472e4f5270b39e665cd78f0d3699bf0c9",
+          "sha256": "8cc8fca95843c8395d98f4d2808683582ea8fe67b21debec33e93c2f6b0d7cee",
           "binding": "local-sha256"
         },
         {
           "path": "examples/seoul-palace-hero/evidence/variant-runtime-metrics.json",
-          "sha256": "d6ec8401c8552f3670decf8ec2ef570dea985b21cfa3dc97ba37ab8e309072fc",
+          "sha256": "fe87504ffeae90ecd4b6177338786061cf444c2e610e4ea4e8e655f88cbdb7db",
           "binding": "local-sha256"
         }
       ]
@@ -10005,7 +10005,7 @@
         "renderScreenshot": "examples/seoul-palace-hero/evidence/final.png",
         "comparisonImage": "examples/seoul-palace-hero/evidence/final-comparison.png",
         "cameraView": "reference-aerial-canonical-release",
-        "notes": "Source, render, comparison, and six deterministic visual views are unchanged. Only the dev-only nanoid lock entry and declared runtime identity changed; normalized production bundles are byte-equivalent.",
+        "notes": "Source, render, comparison, and six deterministic visual views are unchanged. Only dev-only audited build/capture dependencies (nanoid, puppeteer-core, source-map-js, vite) and declared runtime identity changed; normalized production bundles are byte-equivalent.",
         "aiVisionNotes": "Independent multiview review accepts the stylized reconstruction at 0.87. Hidden topology, unseen elevations, and exact material properties remain unverified from one aerial source.",
         "referenceSha256": "c227a3ac8958b14cf64e7e95b0943f9cdc1ab9455beca2b9ab8fb1f6d0931290",
         "referenceBinding": "local-sha256",
@@ -10062,12 +10062,12 @@
           },
           {
             "path": "examples/seoul-palace-hero/evidence/optimization-metrics.json",
-            "sha256": "1dacc4d81ca36e8e1aa87ef5a899ae3472e4f5270b39e665cd78f0d3699bf0c9",
+            "sha256": "8cc8fca95843c8395d98f4d2808683582ea8fe67b21debec33e93c2f6b0d7cee",
             "binding": "local-sha256"
           },
           {
             "path": "examples/seoul-palace-hero/evidence/variant-runtime-metrics.json",
-            "sha256": "d6ec8401c8552f3670decf8ec2ef570dea985b21cfa3dc97ba37ab8e309072fc",
+            "sha256": "fe87504ffeae90ecd4b6177338786061cf444c2e610e4ea4e8e655f88cbdb7db",
             "binding": "local-sha256"
           }
         ]

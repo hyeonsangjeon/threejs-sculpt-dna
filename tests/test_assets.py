@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import shutil
+import subprocess
 import sys
 import unittest
 from pathlib import Path
@@ -55,6 +57,63 @@ class AssetTests(unittest.TestCase):
         self.assertEqual((result["width"], result["height"]), (1280, 640))
         self.assertEqual(result["technicalSuitability"], "pass")
         self.assertLess(path.stat().st_size, 1_000_000)
+
+    def test_workflow_preview_poster_is_readme_ready(self) -> None:
+        path = ROOT / "assets" / "sculpt-dna-workflow-preview.png"
+        self.assertTrue(path.is_file(), "missing workflow preview poster PNG")
+        result = probe(path)
+        self.assertEqual((result["width"], result["height"]), (1200, 675))
+        self.assertEqual(result["technicalSuitability"], "pass")
+        self.assertLess(path.stat().st_size, 400_000)
+        raw = path.read_bytes()
+        self.assertNotIn(b"Exif\x00\x00", raw)
+        self.assertNotIn(b"eXIf", raw)
+
+    def test_no_large_video_binaries_committed(self) -> None:
+        video_suffixes = {".mp4", ".mov", ".mkv", ".webm"}
+        offending: list[str] = []
+
+        for entry in ROOT.iterdir():
+            if entry.is_file() and entry.suffix.lower() in video_suffixes:
+                offending.append(entry.relative_to(ROOT).as_posix())
+
+        for directory in ("assets", "examples", "docs"):
+            base = ROOT / directory
+            if not base.is_dir():
+                continue
+            for path in base.rglob("*"):
+                if "node_modules" in path.parts:
+                    continue
+                if path.is_file() and path.suffix.lower() in video_suffixes:
+                    offending.append(path.relative_to(ROOT).as_posix())
+
+        if shutil.which("git") and (ROOT / ".git").exists():
+            completed = subprocess.run(
+                ["git", "ls-files"],
+                cwd=ROOT,
+                check=False,
+                capture_output=True,
+                text=True,
+                timeout=30,
+            )
+            if completed.returncode == 0:
+                for line in completed.stdout.splitlines():
+                    if Path(line).suffix.lower() in video_suffixes:
+                        offending.append(f"git-tracked:{line}")
+
+        self.assertEqual(
+            sorted(set(offending)),
+            [],
+            f"Large video binaries must not be committed: {sorted(set(offending))}",
+        )
+
+        gitignore_lines = {
+            line.strip()
+            for line in (ROOT / ".gitignore").read_text(encoding="utf-8").splitlines()
+            if line.strip() and not line.strip().startswith("#")
+        }
+        for pattern in ("*.mp4", "*.mov", "*.webm"):
+            self.assertIn(pattern, gitignore_lines)
 
     def test_flagship_reference_cards_share_one_contract(self) -> None:
         demos = {

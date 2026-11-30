@@ -4,6 +4,57 @@ All notable changes to `threejs-sculpt-dna` are documented here.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-11-30
+
+### Added
+
+- **Cross-agent packaging (Claude Code · OpenAI Codex · GitHub Copilot CLI):**
+  Added `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, and
+  root `.mcp.json` while keeping `plugin.json`, `.codex-plugin/plugin.json`,
+  `.github/plugin/marketplace.json`, and both `SKILL.md` skills synchronized at
+  `0.7.0`.
+- **Zero-dependency Headless Visual Regression MCP server:** Added
+  `@threejs-sculpt-dna/mcp-visual-regression` (`adapters/mcp-visual-regression`)
+  built exclusively on Node.js 22+ built-ins with zero runtime or dev
+  dependencies. Exposes 6 stdio MCP tools (`sculpt_probe_reference`,
+  `sculpt_render_preview`, `sculpt_compare_visual`,
+  `sculpt_check_regression_matrix`, `sculpt_run_proof`, `sculpt_vlm_preset`),
+  direct Chrome DevTools Protocol capture over built-in `WebSocket`, an
+  isolated loopback static server, Node + Python test suites, and a dedicated
+  `mcp-visual-regression` CI job.
+- **Local Ollama & Apple Silicon MLX VLM presets:** Added
+  `presets/vlm/local-vlm-presets.json` (7 curated Ollama and 4-bit MLX presets),
+  strictly offline `scripts/local_vlm_preset.py` (registry validation, request
+  envelope generation, and SHA-bound verdict parsing under `script-policy.json`),
+  a loopback-only VLM client guard in `adapters/mcp-visual-regression/src/vlm-client.mjs`
+  (`127.0.0.1` / `localhost` / `::1` only, `redirect: "error"`, zero cloud APIs),
+  dedicated unit tests, and skill references (`mcp-visual-regression.md`,
+  `local-vlm-presets.md`).
+- **Top-of-fold showcase & reproducible 20s demo builder:** Added zero-dep
+  `tools/build-demo-video.mjs` (builds a 20-second 1280×720 H.264 split-screen
+  MP4 locally into ignored `dist/`), committed the 1200×675 metadata-free
+  4-panel workflow storyboard poster (`assets/sculpt-dna-workflow-preview.png`),
+  added `.gitignore` video exclusions (`*.mp4`, `*.mov`, `*.mkv`, `*.webm`),
+  and added asset/binary guard tests.
+
+### Changed
+
+- Rebranded `README.md` and `docs/USER_GUIDE.md` around the cross-agent
+  `SKILL.md` + MCP bundle, featuring the Repolis World Tree production story,
+  one-command installs for Claude Code / OpenAI Codex / GitHub Copilot CLI,
+  3-line MCP setup snippets, and local Ollama / Apple Silicon MLX guidance.
+- Expanded `capability-proof.json` and `docs/VERIFIED_CAPABILITIES.md` to `0.7.0`
+  with 14 source-linked capability claims, 42 network-disabled Python scripts,
+  305+ discovered Python contracts, and CI path triggers for
+  `.claude-plugin/**`, `.mcp.json`, and `presets/**`.
+
+### Fixed
+
+- Fixed Python 3.13–3.15 symlink-loop resolution in
+  `scripts/render_integration_contract.py` (`resolve_cli_path` resolves with
+  `strict=True` before falling back to `strict=False` on `FileNotFoundError`,
+  ensuring symlink cycles fail deterministically with `ContractInputError`).
+
 ## [0.6.0] - 2026-07-31
 
 ### Added
@@ -166,3 +217,5 @@ All notable changes to `threejs-sculpt-dna` are documented here.
 [0.5.1]: https://github.com/hyeonsangjeon/threejs-sculpt-dna/compare/v0.5.0...v0.5.1
 [0.5.2]: https://github.com/hyeonsangjeon/threejs-sculpt-dna/compare/v0.5.1...v0.5.2
 [0.6.0]: https://github.com/hyeonsangjeon/threejs-sculpt-dna/compare/v0.5.2...v0.6.0
+[0.7.0]: https://github.com/hyeonsangjeon/threejs-sculpt-dna/compare/v0.6.0...v0.7.0
+[Unreleased]: https://github.com/hyeonsangjeon/threejs-sculpt-dna/compare/v0.7.0...HEAD

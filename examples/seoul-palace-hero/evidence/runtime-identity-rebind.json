@@ -1,36 +1,56 @@
 {
   "schemaVersion": "1.0",
   "artifactType": "threejs-sculpt-dna-runtime-identity-rebind",
-  "reason": "GHSA-2v37-7h3g-55p8",
+  "reason": "GHSA-2v37-7h3g-55p8, GHSA-68fv-2mgg-jv7q, GHSA-698v-4r3x-3vcv, GHSA-r825-w8mm-5pxw, GHSA-587h-7wmj-h5pm, GHSA-9jrq-w75r-8gcw, GHSA-rq7h-c2jc-7f22, GHSA-mrhx-c7xc-m3w5",
   "dependency": {
-    "name": "nanoid",
+    "name": "dev-dependencies-audit-patch",
     "scope": "dev-only",
-    "from": "3.3.16",
-    "to": "3.3.18"
+    "packages": [
+      {
+        "name": "nanoid",
+        "from": "3.3.16",
+        "to": "3.3.18"
+      },
+      {
+        "name": "puppeteer-core",
+        "from": "25.3.0",
+        "to": "25.19.0"
+      },
+      {
+        "name": "source-map-js",
+        "from": "1.2.1",
+        "to": "1.3.0"
+      },
+      {
+        "name": "vite",
+        "from": "7.3.6",
+        "to": "7.3.8"
+      }
+    ]
   },
   "lockfileSha256": {
     "before": "46610c2eac0139dd6985fbef0b36aa39c399adc358a176a280ca99e65bb8dc72",
-    "after": "eb4a58927e905aa882cc7813b89c77aed501b758f9daaaec5aa22ffec763164a"
+    "after": "25aa2c8c950c0dc4afbf5ddf72492e8cabfe98c902654ef46a9baf27aeca9662"
   },
   "rawSnapshot": {
     "sourceFingerprint": "043752a107905f5bffab040af7d6cf7c2c04461dddd792b30564462fd5a69f48",
     "runtimeFingerprint": "e4f25666ef6044cd243191f6be417a1e4288979cb0a01dfedc3b21dbcab7350a",
     "sha256": "25922c374eb5eb78bb32ef316461f2cde65a9bf03676b17f2c03371ee53d1ce0"
   },
-  "currentRuntimeFingerprint": "ad920b6c17b69718c7c17cfd7a3201961b7f94141ba30092d3213f2668ad8d93",
+  "currentRuntimeFingerprint": "97aad4e10314b8373b0ffef5b8a53f86d1fbc956619dfe36a335b6feb94d32b1",
   "equivalence": {
     "method": "Clean npm ci and Vite production builds before and after the lockfile patch.",
     "javascript": {
       "beforeFile": "assets/index-B76AzwwI.js",
-      "afterFile": "assets/index-zZasiA62.js",
+      "afterFile": "assets/index-DPw3fQyp.js",
       "beforeSha256": "69ec66ea179a8be9627d0f45f2ab4ac67980a6330234730a4c11edab06f7dae0",
-      "afterSha256": "b04d6efaf37419aa1f385eab3d6b31a1586577dc99d264de84532a280467f33b",
+      "afterSha256": "81d1f77c37ffe00cc9a44f597a847a836e53eb3480a3fad2a119fa49cc8ff981",
       "normalizedBeforeSha256": "e7cf5037eb89400f7d35bb02a6dfa29de199234ade1da1379184f876b0042441",
       "normalizedAfterSha256": "e7cf5037eb89400f7d35bb02a6dfa29de199234ade1da1379184f876b0042441"
     },
     "html": {
       "beforeSha256": "6f7b095ba27a3b78d89d2d9a8af222b7ed24ad80102a2fa18b8fc490ff99bb51",
-      "afterSha256": "9a16eab6ad61f7f747a13d9ae0ca41efcf9d4fb955d8066788f6311e9ea03713",
+      "afterSha256": "91f73aee133a0084e5036ccb5c394dc4d2877575116e1988d9904d1085d0c72a",
       "normalizedBeforeSha256": "d6888ec57e7230070ac46996fd148f10012723e65ce53dc891f22e335b83138b",
       "normalizedAfterSha256": "d6888ec57e7230070ac46996fd148f10012723e65ce53dc891f22e335b83138b"
     },

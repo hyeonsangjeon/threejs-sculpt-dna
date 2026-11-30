@@ -1,6 +1,6 @@
 ---
 name: object-to-threejs-procedural
-description: Use when the user provides or references an object image and wants Codex to validate whether it can be reconstructed in Three.js, then author a composable procedural sculpt spec, generate geometry/material/lighting code, and validate the real render against the reference.
+description: Use when the user provides or references an object image and wants Claude Code, OpenAI Codex, GitHub Copilot CLI, or any SKILL.md-compatible coding agent to validate whether it can be reconstructed in Three.js, then author a composable procedural sculpt spec, generate geometry/material/lighting code, and validate the real render against the reference.
 ---
 
 # Object to Three.js Procedural
@@ -230,6 +230,20 @@ Exit `1` blocks production acceptance; exit `2` means the telemetry itself is
 invalid. Runtime diagnostics may veto an integration but cannot approve visual
 quality. Recapture after fixing the host instead of suppressing a check.
 
+### Agent-native MCP & local VLM accelerators
+
+When running in Claude Code, OpenAI Codex, or GitHub Copilot CLI with the
+optional `threejs-sculpt-dna-visual-regression` MCP server enabled, agents can
+invoke the 6 structured MCP tools (`sculpt_probe_reference`,
+`sculpt_render_preview`, `sculpt_compare_visual`,
+`sculpt_check_regression_matrix`, `sculpt_run_proof`, `sculpt_vlm_preset`) and
+pair contact sheets with offline Ollama or Apple Silicon MLX vision reviewers
+(`scripts/local_vlm_preset.py`, zero cloud APIs). Follow
+[MCP headless visual regression](references/mcp-visual-regression.md) and
+[local Ollama / Apple Silicon MLX VLM presets](references/local-vlm-presets.md).
+These accelerators preserve all fail-closed hash-binding and
+independent-reviewer gates; deterministic diagnostics remain veto-only.
+
 ## Non-negotiable rules
 
 - Use named assemblies and geometry-bearing parts; keep one acyclic global root.
@@ -273,5 +287,9 @@ For module work, follow the `module context.references` list and load those file
   [self-correction loop](references/self-correction-loop.md);
 - standalone-to-host runtime verification:
   [render integration contract](references/render-integration-contract.md);
+- headless visual regression MCP tools and agent setup:
+  [MCP headless visual regression](references/mcp-visual-regression.md);
+- zero-cloud Ollama and Apple Silicon MLX vision reviews:
+  [local Ollama / Apple Silicon MLX VLM presets](references/local-vlm-presets.md);
 - terminology:
   [3D graphics terminology](references/3d-graphics-terminology.md).

@@ -1,0 +1,36 @@
+{
+  "name": "threejs-sculpt-dna",
+  "owner": {
+    "name": "hyeonsangjeon",
+    "email": "wingnut0310@gmail.com"
+  },
+  "metadata": {
+    "description": "Claude Code marketplace for editable procedural Three.js & React Three Fiber reconstructions, deterministic Sculpt DNA asset families, headless visual regression MCP, and local Ollama/MLX VLM presets.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "threejs-sculpt-dna",
+      "source": ".",
+      "version": "0.7.0",
+      "description": "Cross-agent SKILL.md & MCP workflow for editable procedural Three.js & React Three Fiber reconstructions, deterministic Sculpt DNA asset families, headless visual regression MCP, and local Ollama/MLX VLM presets.",
+      "category": "Developer Tools",
+      "keywords": [
+        "claude-code",
+        "claude-plugin",
+        "codex",
+        "github-copilot",
+        "copilot-cli",
+        "mcp",
+        "mcp-server",
+        "skill-md",
+        "threejs",
+        "react-three-fiber",
+        "procedural-3d",
+        "visual-regression",
+        "ollama",
+        "mlx"
+      ]
+    }
+  ]
+}

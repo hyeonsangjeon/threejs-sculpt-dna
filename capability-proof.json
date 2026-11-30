@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "artifactType": "threejs-sculpt-dna-capability-proof",
-  "release": "0.6.0",
+  "release": "0.7.0",
   "repository": "https://github.com/hyeonsangjeon/threejs-sculpt-dna",
   "upstreamLineage": {
     "repository": "https://github.com/vinhhien112/Three.js-Object-Sculptor-Codex-Plugin",
@@ -155,6 +155,42 @@
         "examples/seoul-palace-hero/artifact-manifest.json",
         "examples/brick-offroad-hero/evidence/visual-regression-matrix.json",
         "examples/seoul-palace-hero/evidence/visual-regression-matrix.json"
+      ]
+    },
+    {
+      "id": "cross-agent-plugin-packaging",
+      "statement": "One backward-compatible SKILL.md and MCP bundle packages Claude Code (.claude-plugin), OpenAI Codex (.codex-plugin), and GitHub Copilot CLI (plugin.json and repository marketplace) with verified manifest parity.",
+      "evidenceFiles": [
+        "plugin.json",
+        ".claude-plugin/plugin.json",
+        ".claude-plugin/marketplace.json",
+        ".codex-plugin/plugin.json",
+        ".github/plugin/marketplace.json",
+        ".mcp.json",
+        "tests/test_plugin_manifest.py"
+      ]
+    },
+    {
+      "id": "headless-visual-regression-mcp",
+      "statement": "A zero-runtime-dependency Node.js stdio MCP server exposes six tools for reference probing, ephemeral loopback headless Chrome rendering, no-crop visual comparison, regression matrix checks, offline proof execution, and local VLM preset workflows.",
+      "evidenceFiles": [
+        "adapters/mcp-visual-regression/package.json",
+        "adapters/mcp-visual-regression/bin/server.mjs",
+        "adapters/mcp-visual-regression/src/protocol.mjs",
+        "adapters/mcp-visual-regression/src/tools.mjs",
+        "adapters/mcp-visual-regression/src/headless-renderer.mjs",
+        "adapters/mcp-visual-regression/src/vlm-client.mjs",
+        "adapters/mcp-visual-regression/test/server.test.mjs",
+        "tests/test_mcp_visual_regression.py"
+      ]
+    },
+    {
+      "id": "local-vlm-review-presets",
+      "statement": "Curated Ollama and Apple Silicon MLX local VLM presets keep visual reviews free of cloud APIs while enforcing loopback-only endpoints, SHA-bound comparison prompts, and fail-closed review verdict validation.",
+      "evidenceFiles": [
+        "presets/vlm/local-vlm-presets.json",
+        "scripts/local_vlm_preset.py",
+        "tests/test_local_vlm_presets.py"
       ]
     }
   ],

@@ -1,6 +1,6 @@
 {
   "name": "@threejs-sculpt-dna/react-three-fiber",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Lifecycle-safe React Three Fiber adapter for action-ready Three.js Sculpt DNA factories.",
   "type": "module",
   "sideEffects": false,
@@ -32,7 +32,7 @@
     "react": "19.2.8",
     "three": "0.182.0",
     "typescript": "7.0.2",
-    "vitest": "4.1.10"
+    "vitest": "4.1.12"
   },
   "license": "MIT",
   "repository": {

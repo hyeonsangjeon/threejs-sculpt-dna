@@ -984,10 +984,14 @@ def verify_artifact_manifest(hero_dir: Path) -> None:
         or rebind.get("currentRuntimeFingerprint") != runtime_fingerprint
         or dependency
         != {
-            "name": "nanoid",
+            "name": "dev-dependencies-audit-patch",
             "scope": "dev-only",
-            "from": "3.3.16",
-            "to": "3.3.18",
+            "packages": [
+                {"name": "nanoid", "from": "3.3.16", "to": "3.3.18"},
+                {"name": "puppeteer-core", "from": "25.3.0", "to": "25.19.0"},
+                {"name": "source-map-js", "from": "1.2.1", "to": "1.3.0"},
+                {"name": "vite", "from": "7.3.6", "to": "7.3.8"},
+            ],
         }
         or lockfile_hashes.get("before")
         != "46610c2eac0139dd6985fbef0b36aa39c399adc358a176a280ca99e65bb8dc72"

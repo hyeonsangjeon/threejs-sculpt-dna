@@ -92,10 +92,14 @@ test('verifies the dev-only runtime rebind against a production build', async ()
     sha256(await readFile(path.join(heroDir, 'package-lock.json'))),
   );
   assert.deepEqual(rebind.dependency, {
-    name: 'nanoid',
+    name: 'dev-dependencies-audit-patch',
     scope: 'dev-only',
-    from: '3.3.16',
-    to: '3.3.18',
+    packages: [
+      { name: 'nanoid', from: '3.3.16', to: '3.3.18' },
+      { name: 'puppeteer-core', from: '25.3.0', to: '25.19.0' },
+      { name: 'source-map-js', from: '1.2.1', to: '1.3.0' },
+      { name: 'vite', from: '7.3.6', to: '7.3.8' },
+    ],
   });
 
   await build({

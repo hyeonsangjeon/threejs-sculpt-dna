@@ -4,11 +4,15 @@ on:
   pull_request:
     paths:
       - "plugin.json"
+      - ".claude-plugin/**"
       - ".codex-plugin/**"
       - ".github/plugin/**"
       - ".github/workflows/**"
+      - ".mcp.json"
       - "skills/**"
       - "scripts/**"
+      - "presets/**"
+      - "tools/**"
       - "adapters/**"
       - "tests/**"
       - "docs/**"
@@ -26,11 +30,15 @@ on:
     branches: [main]
     paths:
       - "plugin.json"
+      - ".claude-plugin/**"
       - ".codex-plugin/**"
       - ".github/plugin/**"
       - ".github/workflows/**"
+      - ".mcp.json"
       - "skills/**"
       - "scripts/**"
+      - "presets/**"
+      - "tools/**"
       - "adapters/**"
       - "tests/**"
       - "docs/**"
@@ -191,3 +199,35 @@ jobs:
         run: npm run build
       - name: Verify committed adapter output
         run: git diff --exit-code -- adapters/react-three-fiber/dist
+
+  mcp-visual-regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 22
+      - name: Run MCP visual regression server tests
+        working-directory: adapters/mcp-visual-regression
+        run: npm test
+      - name: Verify zero runtime and dev dependency boundary
+        working-directory: adapters/mcp-visual-regression
+        run: |
+          node --input-type=module <<'EOF'
+          import fs from 'node:fs';
+          const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+          for (const field of ['dependencies', 'devDependencies', 'optionalDependencies', 'peerDependencies']) {
+            if (pkg[field] && Object.keys(pkg[field]).length > 0) {
+              throw new Error(`Expected zero ${field}, found: ${Object.keys(pkg[field]).join(', ')}`);
+            }
+          }
+          if (fs.existsSync('node_modules')) {
+            throw new Error('Unexpected node_modules directory in zero-dependency MCP package');
+          }
+          console.log('PASS: zero production and dev dependencies verified.');
+          EOF
+      - name: Validate local VLM preset registry
+        run: python3 scripts/local_vlm_preset.py validate --json

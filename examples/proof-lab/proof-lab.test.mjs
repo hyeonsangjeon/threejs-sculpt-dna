@@ -17,7 +17,7 @@ const claims = [
 ];
 const CAPABILITY_SHA256 = 'c'.repeat(64);
 
-function capability(release = '0.6.0') {
+function capability(release = '0.7.0') {
   return {
     schemaVersion: '1.0',
     artifactType: 'threejs-sculpt-dna-capability-proof',
@@ -34,7 +34,7 @@ function capability(release = '0.6.0') {
 }
 
 function proofRun({
-  release = '0.6.0',
+  release = '0.7.0',
   status = 'pass',
   ok = status === 'pass',
 } = {}) {
@@ -73,11 +73,41 @@ test('passing proof produces the complete visible ledger', () => {
     CAPABILITY_SHA256,
   );
   assert.equal(model.state, 'pass');
-  assert.equal(model.release, '0.6.0');
+  assert.equal(model.release, '0.7.0');
   assert.equal(model.checks.length, 6);
   assert.equal(model.claims.length, 2);
   assert.equal(model.claims[0].label, 'Region-aware PBR');
   assert.match(model.claims[0].evidence[0].url, /extract_reference_pbr\.py$/);
+});
+
+test('v0.7.0 cross-agent, MCP, and local VLM claims map to human labels', () => {
+  const v070 = capability('0.7.0');
+  v070.claims = [
+    {
+      id: 'cross-agent-plugin-packaging',
+      statement: 'Auditable cross-agent plugin packaging statement across Claude Code, Codex, and Copilot.',
+      evidenceFiles: ['.claude-plugin/plugin.json', '.mcp.json'],
+    },
+    {
+      id: 'headless-visual-regression-mcp',
+      statement: 'Auditable headless visual regression MCP server statement exposing six tools.',
+      evidenceFiles: ['adapters/mcp-visual-regression/bin/server.mjs'],
+    },
+    {
+      id: 'local-vlm-review-presets',
+      statement: 'Auditable local Ollama and Apple Silicon MLX loopback-only VLM preset statement.',
+      evidenceFiles: ['presets/vlm/local-vlm-presets.json', 'scripts/local_vlm_preset.py'],
+    },
+  ];
+  const model = makeProofViewModel(v070, proofRun({ release: '0.7.0' }), CAPABILITY_SHA256);
+  assert.deepEqual(
+    model.claims.map((item) => item.label),
+    [
+      'Cross-agent plugin packaging',
+      'Headless visual regression MCP',
+      'Local Ollama / MLX VLM presets',
+    ],
+  );
 });
 
 test('a failed check cannot render as passing', () => {
@@ -96,8 +126,8 @@ test('a failed check cannot render as passing', () => {
 test('release mismatch fails closed', () => {
   assert.throws(
     () => makeProofViewModel(
-      capability('0.6.0'),
-      proofRun({ release: '0.5.1' }),
+      capability('0.7.0'),
+      proofRun({ release: '0.6.0' }),
       CAPABILITY_SHA256,
     ),
     /release mismatch/,

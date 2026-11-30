@@ -50,8 +50,11 @@ class CommunityFilesTests(unittest.TestCase):
         self.assertIn("BOLT-08", bolt)
         for required_path in (
             '"plugin.json"',
+            '".claude-plugin/**"',
             '".codex-plugin/**"',
             '".github/plugin/**"',
+            '".mcp.json"',
+            '"presets/**"',
             '"skills/**"',
             '"scripts/**"',
             '"adapters/**"',
@@ -72,6 +75,7 @@ class CommunityFilesTests(unittest.TestCase):
         self.assertIn("--external:three", quality)
         self.assertIn("react-three-fiber-adapter:", quality)
         self.assertIn("Verify committed adapter output", quality)
+        self.assertIn("mcp-visual-regression:", quality)
 
 
 if __name__ == "__main__":

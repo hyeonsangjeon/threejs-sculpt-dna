@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any
 
 from audit_script_policy import audit_policy
+from local_vlm_preset import validate_preset_registry
 from probe_reference_image import probe
 from sculpt_contract import load_json_object
 from sculpt_pass_orchestrator import status_payload
@@ -43,34 +44,146 @@ def run_command(command: list[str]) -> subprocess.CompletedProcess[str]:
     )
 
 
+def _load_manifest_or_problem(
+    relative: str,
+    label: str,
+    problems: list[str],
+) -> dict[str, Any] | None:
+    path = ROOT / relative
+    if not path.is_file():
+        problems.append(f"missing {relative}")
+        return None
+    try:
+        return load_json_object(path, label)
+    except (OSError, ValueError) as exc:
+        problems.append(str(exc))
+        return None
+
+
 def manifest_check() -> Check:
-    plugin = load_json_object(ROOT / "plugin.json", "plugin manifest")
-    marketplace = load_json_object(
-        ROOT / ".github" / "plugin" / "marketplace.json",
-        "marketplace manifest",
-    )
-    entries = marketplace.get("plugins")
-    entry = entries[0] if isinstance(entries, list) and len(entries) == 1 else {}
     expected_skills = {
         "./skills/object-to-threejs-procedural/",
         "./skills/sculpt-dna-variants/",
     }
     problems: list[str] = []
-    if plugin.get("name") != "threejs-sculpt-dna":
-        problems.append("root plugin name is not threejs-sculpt-dna")
-    if set(plugin.get("skills", [])) != expected_skills:
-        problems.append("root plugin does not expose the two canonical skills")
-    if entry.get("name") != plugin.get("name"):
-        problems.append("marketplace and root plugin names differ")
-    if entry.get("version") != plugin.get("version"):
-        problems.append("marketplace and root plugin versions differ")
+    plugin = _load_manifest_or_problem("plugin.json", "plugin manifest", problems)
+    marketplace = _load_manifest_or_problem(
+        ".github/plugin/marketplace.json",
+        "marketplace manifest",
+        problems,
+    )
+    claude_plugin = _load_manifest_or_problem(
+        ".claude-plugin/plugin.json",
+        "Claude Code plugin manifest",
+        problems,
+    )
+    claude_marketplace = _load_manifest_or_problem(
+        ".claude-plugin/marketplace.json",
+        "Claude Code marketplace manifest",
+        problems,
+    )
+    codex_plugin = _load_manifest_or_problem(
+        ".codex-plugin/plugin.json",
+        "Codex plugin manifest",
+        problems,
+    )
+    mcp_config = _load_manifest_or_problem(".mcp.json", "MCP config", problems)
+
+    plugin_name = plugin.get("name") if plugin else None
+    plugin_version = plugin.get("version") if plugin else None
+    if plugin is not None:
+        if plugin_name != "threejs-sculpt-dna":
+            problems.append("root plugin name is not threejs-sculpt-dna")
+        if not isinstance(plugin_version, str) or not plugin_version:
+            problems.append("root plugin version is missing")
+        skills = plugin.get("skills")
+        if not isinstance(skills, list) or set(skills) != expected_skills:
+            problems.append("root plugin does not expose the two canonical skills")
+
+    for label, manifest in (
+        (".claude-plugin/plugin.json", claude_plugin),
+        (".codex-plugin/plugin.json", codex_plugin),
+    ):
+        if manifest is None:
+            continue
+        if manifest.get("name") != plugin_name:
+            problems.append(f"{label} name differs from root plugin")
+        if manifest.get("version") != plugin_version:
+            problems.append(f"{label} version differs from root plugin")
+
+    for label, catalog in (
+        (".github/plugin/marketplace.json", marketplace),
+        (".claude-plugin/marketplace.json", claude_marketplace),
+    ):
+        if catalog is None:
+            continue
+        entries = catalog.get("plugins")
+        entry = (
+            entries[0]
+            if isinstance(entries, list) and len(entries) == 1 and isinstance(entries[0], dict)
+            else None
+        )
+        if entry is None:
+            problems.append(f"{label} must declare exactly one plugin entry")
+            continue
+        if entry.get("name") != plugin_name:
+            problems.append(f"{label} and root plugin names differ")
+        if entry.get("version") != plugin_version:
+            problems.append(f"{label} and root plugin versions differ")
+        if entry.get("source") != ".":
+            problems.append(f"{label} plugin source must be '.'")
+
+    if mcp_config is not None:
+        servers = mcp_config.get("mcpServers")
+        server = (
+            servers.get("threejs-sculpt-dna-visual-regression")
+            if isinstance(servers, dict)
+            else None
+        )
+        if not isinstance(server, dict):
+            problems.append(
+                ".mcp.json does not define threejs-sculpt-dna-visual-regression"
+            )
+        else:
+            if server.get("command") != "node":
+                problems.append(
+                    ".mcp.json threejs-sculpt-dna-visual-regression must run via node"
+                )
+            args = server.get("args")
+            expected_server = (
+                ROOT / "adapters" / "mcp-visual-regression" / "bin" / "server.mjs"
+            ).resolve()
+            if (
+                not isinstance(args, list)
+                or not args
+                or not isinstance(args[0], str)
+            ):
+                problems.append(
+                    ".mcp.json threejs-sculpt-dna-visual-regression is missing server args"
+                )
+            else:
+                resolved = (ROOT / args[0]).resolve()
+                if not resolved.is_relative_to(ROOT.resolve()) or resolved != expected_server:
+                    problems.append(
+                        ".mcp.json threejs-sculpt-dna-visual-regression must point to "
+                        "adapters/mcp-visual-regression/bin/server.mjs"
+                    )
+                elif not resolved.is_file():
+                    problems.append(
+                        "missing adapters/mcp-visual-regression/bin/server.mjs"
+                    )
+
     for relative in expected_skills:
         if not (ROOT / relative / "SKILL.md").is_file():
             problems.append(f"missing {relative}SKILL.md")
     return Check(
         "plugin-manifest",
         "fail" if problems else "pass",
-        "; ".join(problems) if problems else f"plugin {plugin['version']} exposes 2 skills",
+        (
+            "; ".join(problems)
+            if problems
+            else f"plugin {plugin_version} exposes 2 skills across Claude, Codex, Copilot, and MCP"
+        ),
     )
 
 
@@ -160,6 +273,24 @@ def script_policy_check() -> Check:
     )
 
 
+def local_vlm_presets_check() -> Check:
+    result = validate_preset_registry()
+    backends = ", ".join(result.get("backends", []))
+    return Check(
+        "local-vlm-presets",
+        "pass" if result["ok"] else "fail",
+        (
+            f"{result['presetCount']} loopback-only presets valid ({backends})"
+            if result["ok"]
+            else "; ".join(result["errors"])
+        ),
+        {
+            "presetCount": result.get("presetCount", 0),
+            "backends": result.get("backends", []),
+        },
+    )
+
+
 def runtime_check(command: str, minimum_major: int) -> Check:
     executable = shutil.which(command)
     if executable is None:
@@ -232,6 +363,7 @@ def run_checks(*, skip_copilot: bool, skip_matrix: bool) -> dict[str, Any]:
         ),
         manifest_check(),
         script_policy_check(),
+        local_vlm_presets_check(),
         sample_check(),
         runtime_check("node", 22),
     ]

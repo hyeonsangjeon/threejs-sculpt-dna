@@ -12,12 +12,16 @@ on:
       - "examples/proof-lab/**"
       - "examples/react-three-fiber/**"
       - "adapters/react-three-fiber/**"
+      - "adapters/mcp-visual-regression/**"
+      - "presets/**"
       - "assets/**"
       - "scripts/**"
       - "tests/**"
       - "plugin.json"
+      - ".claude-plugin/**"
       - ".codex-plugin/plugin.json"
       - ".github/plugin/**"
+      - ".mcp.json"
       - "capability-proof.json"
       - "script-policy.json"
       - ".github/workflows/deploy-repolis-hero.yml"
@@ -120,6 +124,9 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
       - name: Test React Three Fiber demo contracts
         working-directory: examples/react-three-fiber
+        run: npm test
+      - name: Test MCP visual regression server
+        working-directory: adapters/mcp-visual-regression
         run: npm test
       - name: Build Brick route
         working-directory: examples/brick-offroad-hero
