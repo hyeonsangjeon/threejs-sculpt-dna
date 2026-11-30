@@ -69,14 +69,26 @@ class AssetTests(unittest.TestCase):
         self.assertNotIn(b"Exif\x00\x00", raw)
         self.assertNotIn(b"eXIf", raw)
 
-    def test_workflow_demo_gif_is_readme_ready(self) -> None:
-        path = ROOT / "assets" / "sculpt-dna-workflow-demo.gif"
-        self.assertTrue(path.is_file(), "missing workflow demo GIF")
-        raw = path.read_bytes()
-        self.assertTrue(raw.startswith(b"GIF89a"), "workflow demo GIF must be GIF89a")
-        self.assertLess(len(raw), 4_500_000)
+    def test_readme_limits_simultaneous_inline_gifs(self) -> None:
+        import re
+
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        self.assertIn("assets/sculpt-dna-workflow-demo.gif", readme)
+        without_details = re.sub(
+            r"<details>.*?</details>",
+            "",
+            readme,
+            flags=re.DOTALL | re.IGNORECASE,
+        )
+        inline_gifs = re.findall(r"assets/[^\s\"'()]+\.gif", without_details)
+        self.assertLessEqual(
+            len(inline_gifs),
+            1,
+            f"Keep at most 1 auto-playing GIF outside <details> to avoid Chrome decode jank: {inline_gifs}",
+        )
+        self.assertFalse(
+            (ROOT / "assets" / "sculpt-dna-workflow-demo.gif").exists(),
+            "Heavy 160-frame workflow GIF must not be tracked; use static storyboard + release MP4",
+        )
 
     def test_no_large_video_binaries_committed(self) -> None:
         video_suffixes = {".mp4", ".mov", ".mkv", ".webm"}
