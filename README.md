@@ -13,16 +13,16 @@
 
 <table>
   <tr>
-    <th>20-Second Split-Screen Workflow Preview</th>
+    <th>20-Second Split-Screen Workflow Demo</th>
     <th>Live Code-Native Flagship (Repolis World Tree)</th>
   </tr>
   <tr>
-    <td><img src="assets/sculpt-dna-workflow-preview.png" alt="20-second split-screen procedural Three.js workflow preview storyboard"></td>
+    <td><a href="https://github.com/hyeonsangjeon/threejs-sculpt-dna/releases/download/v0.7.0/threejs-sculpt-dna-demo-20s.mp4"><img src="assets/sculpt-dna-workflow-demo.gif" alt="20-second split-screen procedural Three.js workflow demo"></a></td>
     <td><a href="https://hyeonsangjeon.github.io/threejs-sculpt-dna/"><img src="assets/repolis-tree-hero.gif" alt="Rotating high-detail procedural Repolis Tree"></a></td>
   </tr>
 </table>
 
-<sub>Reproduce the 20-second 1280×720 H.264 split-screen MP4 locally with <code>node tools/build-demo-video.mjs</code> — the generated MP4 stays out of Git history (<code>.gitignore</code>) and embeds cleanly via GitHub release or README attachment.</sub>
+<sub>Click the demo GIF for the <a href="https://github.com/hyeonsangjeon/threejs-sculpt-dna/releases/download/v0.7.0/threejs-sculpt-dna-demo-20s.mp4">full-resolution 1280×720 H.264 MP4</a> (or view the <a href="assets/sculpt-dna-workflow-preview.png">static 4-panel storyboard</a>). Reproduce the MP4 locally with <code>node tools/build-demo-video.mjs</code> — generated <code>.mp4</code> files remain excluded from Git history via <code>.gitignore</code>.</sub>
 
 **[Try the live Repolis Tree →](https://hyeonsangjeon.github.io/threejs-sculpt-dna/)** · **[See the React Three Fiber runtime →](https://hyeonsangjeon.github.io/threejs-sculpt-dna/react/)** · **[Open Proof Lab →](https://hyeonsangjeon.github.io/threejs-sculpt-dna/proof/)** · **[Read the Cross-Agent Guide →](docs/USER_GUIDE.md)**
 
